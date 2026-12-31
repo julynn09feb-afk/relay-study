@@ -6,18 +6,15 @@ body{background:linear-gradient(125deg,#fff5f7,#f4efff 55%,#ecf9f7);min-height:1
 </style>
 <header><strong>⚓ Relay</strong><span id=date></span></header><p id=warn></p>
 <section><svg viewBox="0 0 250 160" aria-hidden="true"><g fill="#fff"><ellipse cx="132" cy="136" rx="100" ry="14"/><path d="M22 45q-4-17 13-17q15-31 32 0q22 0 17 17Z"/></g><g stroke="#684f77" stroke-width="4" stroke-linejoin="round"><path fill="#fff9ee" d="M86 102V53L82 17L116 37Q134 31 151 37L182 16L180 58V102Z"/><path fill="#ffb4c5" d="M21 92H231L201 132H56Z"/><path d="M111 59v5m43-5v5m-30 6q8 11 16 0" stroke-linecap="round" fill="none"/><g fill="#fff3bf"><circle cx="82" cy="111" r="8"/><circle cx="127" cy="111" r="8"/><circle cx="172" cy="111" r="8"/></g><path d="M37 137q22 16 44 0q22 16 44 0q22 16 44 0q22 16 44 0" fill="none" stroke="#65babe"/></g><path stroke="#ffafbe" stroke-width="7" stroke-linecap="round" d="M99 73h7m53 0h7"/></svg><small>HÔM NAY · <span id=count></span></small><h1 id=topic></h1><span id=statusText></span><progress id=bar max=2></progress></section>
-<aside><b id=xp></b><b id=streak></b><b id=best></b></aside><p id=rule>+10 XP mỗi phần mỗi ngày · Hoàn thành cả hai phần của bài hôm nay để giữ streak.</p><address id=week style="font-style:normal"></address><details class="book" id="pair"><summary>🔗 Đồng bộ điện thoại và máy tính · <span id="badge">Chưa ghép</span></summary>
-<p>1. Trên máy tính, tạo mã rồi giữ trang này mở.<br>2. Trên điện thoại, mở cùng địa chỉ Relay và nhập mã bên dưới. Chỉ ghép một lần.</p>
-<p>Hai máy tự gộp bài đã học khi cùng mở trang và có mạng. XP và streak được tính lại theo ngày bắt đầu sớm hơn. Sổ tay và bài viết ở riêng từng máy.</p>
-<p id="setup"><button id="make">Tạo mã trên máy này</button></p>
-<p id="join"><input id="secret" autocomplete="off" spellcheck="false" maxlength="40" placeholder="Mã ghép 24 ký tự" style="width:100%;font:16px monospace;padding:12px;border:1px solid #d7dfdb;border-radius:12px;margin-bottom:8px"><button id="use">Ghép bằng mã</button></p>
-<p id="paired" hidden><button id="reveal">Hiện / ẩn mã</button> <button id="forget">Ngắt ghép máy này</button></p>
-<p id="privateCode" hidden><b id="displayCode" style="overflow-wrap:anywhere;user-select:all"></b> <button id="copyCode">Sao chép</button><br>Giữ kín mã. Người có mã có thể đọc và thay đổi tiến độ khi kết nối.</p>
-<p aria-live="polite" id="message"></p><button id="retry" hidden>Kết nối lại</button>
-</details><nav><button onclick="choose(today)">Bài hôm nay</button><select id=menu aria-label="Chọn chủ đề" onchange="choose(+this.value)"></select></nav>
+<aside><b id=xp></b><b id=streak></b><b id=best></b></aside><p id=rule>+10 XP mỗi phần mỗi ngày · Hoàn thành cả hai phần của bài hôm nay để giữ streak.</p><address id=week style="font-style:normal"></address><details class="book" id="pair"><summary>☁️ Tiến độ trên cloud · <span id="badge">Chỉ lưu trên máy</span></summary>
+<div id="authPanel"><p>Dùng email của tài khoản quản trị Supabase trên cả hai máy. Mỗi máy cần mở liên kết trong email bằng trình duyệt dùng để học. Sau khi xác nhận, Relay sẽ gộp tiến độ trên máy với tài khoản này. Sổ tay và bài viết vẫn lưu riêng.</p>
+<form id="mailForm"><input type=email required autocomplete=email id="email" placeholder="Email của bạn"><button>Gửi liên kết đăng nhập</button></form>
+<button id="approve" hidden>Xác nhận đồng bộ</button></div>
+<p hidden id="account"><span id="me"></span> <button id="retry">Đồng bộ ngay</button> <button id="logout">Đăng xuất</button></p>
+<p id="message" aria-live="polite"></p></details><style>#pair input{border:1px solid #ddd;border-radius:10px;padding:12px;font:inherit;width:100%;margin:8px 0}#pair div{background:#f7f2ff;margin-top:12px}#pair p{overflow-wrap:anywhere}</style><nav><button onclick="choose(today)">Bài hôm nay</button><select id=menu aria-label="Chọn chủ đề" onchange="choose(+this.value)"></select></nav>
 <main><article><h2>🌸 Ôn HSK 3</h2><p id=prompt></p><p>Đọc to và thử dịch. Thẻ có thêm từ chuyên ngành forwarding.</p><div><b id=number></b><h3 id=han lang=zh></h3><button onclick="say('han','zh-CN')">▷ Nghe câu</button><details id=answer style="margin-top:18px"><summary>Pinyin và nghĩa</summary><p id=pin></p><p id=vi></p></details></div><button id=next onclick="card=1-card;show()"></button><button class=finish id=cn onclick="toggle('cn')"></button></article>
 <article><h2>🌿 IELTS · Mục tiêu 6.5</h2><b id=part></b><div><b id=q></b><p id=phrase style="margin:12px 0"></p><button onclick="say('q','en-GB')">▷ Nghe đề</button><details id=hint style="margin-top:14px"><summary>Gợi ý trả lời</summary><p id=sample></p></details></div><p id=guide></p><textarea id=draft placeholder="Ghi ý chính bằng tiếng Anh…" oninput="d[i+'draft']=this.value;save()"></textarea><details id=check><summary>Tự kiểm tra sau khi nói</summary><p>□ Mình đã giải thích lý do và đưa ví dụ chưa?<br>□ Có dùng cụm từ đúng ngữ cảnh không?<br>□ Có kết hợp câu đơn và câu phức không?<br>□ Khi nói lại, mình có ngắt câu rõ và bớt ngập ngừng không?</p></details><button class=finish id=en onclick="toggle('en')"></button></article></main>
-<details class=book><summary>Sổ tay cá nhân và bài viết đã lưu</summary><textarea id=notes placeholder="Ghi từ mới và ví dụ của bạn…" oninput="s.notes=this.value;save()"></textarea><pre id=historyText></pre></details><footer>Tự lưu trong trình duyệt trên máy này. Ghép hai máy để đồng bộ tiến độ khi cả hai cùng mở Relay.</footer>
+<details class=book><summary>Sổ tay cá nhân và bài viết đã lưu</summary><textarea id=notes placeholder="Ghi từ mới và ví dụ của bạn…" oninput="s.notes=this.value;save()"></textarea><pre id=historyText></pre></details><footer>Tự lưu trong trình duyệt trên máy này. Dùng cùng một email để đồng bộ tiến độ qua cloud.</footer>
 <script>
 const lessons=`Hỏi cước biển|请问，海运费是多少？|Qǐngwèn, hǎiyùnfèi shì duōshao?|Cho hỏi cước biển là bao nhiêu?|请告诉我起运港和目的港。|Qǐng gàosu wǒ qǐyùngǎng hé mùdìgǎng.|Vui lòng cho tôi biết cảng đi và cảng đích.|Do you usually compare prices before buying something?|shop around · so sánh giá ở nhiều nơi|I usually shop around for electronics. Last month I saved nearly a third on a headset by checking two other stores.
 Thông tin hàng hóa|这批货有多重？|Zhè pī huò yǒu duō zhòng?|Lô hàng này nặng bao nhiêu?|一共有多少箱？|Yígòng yǒu duōshao xiāng?|Tổng cộng có bao nhiêu thùng?|Why is accurate information important in international trade?|avoid unnecessary delays · tránh chậm trễ không cần thiết|Accurate details help companies avoid unnecessary delays. For instance, if a shipper gives the wrong weight, a forwarder may need to book a different truck.
@@ -78,7 +75,7 @@ function snapshot(){
  }
  return {start:s.start,rows}
 }
-function merge(p){
+function merge(p,persist=true){
  if(!Number.isInteger(p.start)||p.start<1||!p.rows)throw Error()
  let old=today
  s.start=Math.min(p.start,s.start)
@@ -95,92 +92,118 @@ function merge(p){
  el('count').textContent='NGÀY '+(today+1)+'/7'
  el('topic').textContent=lessons[today][0]
  if(old!==today&&i===old)choose(today)
- save();update()
+ if(persist)save();update()
 }
-let cfg,peer,channel,key,remote,loading,watchdog,lastAck='',epoch=0
-try{cfg=JSON.parse(localStorage.relayPair)}catch{}
-function statusPair(title,msg){el('badge').textContent=title;el('message').textContent=msg}
-function configure(code,side){
- if(!/^[0-9a-f]{24}$/.test(code))return statusPair('Kiểm tra mã','Nhập đủ 24 ký tự trong mã trên máy kia.')
- try{localStorage.relayPair=JSON.stringify({code,side})}catch{return statusPair('Lỗi','Hãy bật lưu dữ liệu trong trình duyệt.')}
- cfg={code,side};el('secret').value='';startPair()
- el('privateCode').hidden=side!==0
+
+const base='https://hwkjlqwenxfpegxzbpcy.supabase.co',apiKey='sb_publishable_GCrNmgt5YiCv59CoeFBXpQ_6k0BT1De'
+let session,busy=false,again=false
+try{session=JSON.parse(localStorage.relaySession)}catch{}
+function notice(title,msg){el('badge').textContent=title;el('message').textContent=msg}
+function panel(){el('authPanel').hidden=!!session;el('account').hidden=!session;el('me').textContent=session?.user.email||''}
+async function call(path,body,method='POST',auth=false){
+ let headers={apikey:apiKey,'Content-Type':'application/json',Prefer:'return=representation'}
+ if(auth)headers.Authorization='Bearer '+session.access_token
+ let r=await fetch(base+path,{method,headers,body:JSON.stringify(body),signal:AbortSignal.timeout(15000),cache:'no-store',keepalive:!!body&&JSON.stringify(body).length<55000})
+ if(!r.ok)throw Object.assign(Error(),{status:r.status})
+ return r.status===204?null:r.json()
 }
-el('make').onclick=()=>configure(hex(crypto.getRandomValues(new Uint8Array(12))),0)
-el('use').onclick=()=>configure(el('secret').value.toLowerCase().replace(/[\s-]/g,''),1)
-el('reveal').onclick=()=>el('privateCode').hidden=!el('privateCode').hidden
-el('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(cfg.code);el('copyCode').textContent='Đã chép'}catch{el('copyCode').textContent='Chọn và chép mã thủ công'}}
-el('forget').onclick=()=>{if(confirm('Ngắt kết nối trên máy này? Các bài đã học vẫn được giữ.')){localStorage.removeItem('relayPair');location.reload()}}
-el('retry').onclick=()=>startPair()
-const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')
-const enc=new TextEncoder()
-function loadPeer(){
- if(window.Peer)return Promise.resolve()
- return loading??=new Promise((ok,fail)=>{
- let script=document.createElement('script')
- script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'
- script.crossOrigin='anonymous'
- script.integrity='sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu'
- script.onload=ok;script.onerror=()=>{loading=null;fail()};document.head.append(script)
- })
-}
-async function sendSync(payload){
- let c=channel
- if(!c?.open)return
+function login(v){session=v;localStorage.relaySession=JSON.stringify(v);panel()}
+el('mailForm').onsubmit=async e=>{
+ e.preventDefault()
+ let b=e.target.querySelector('button');b.disabled=true
  try{
- let iv=crypto.getRandomValues(new Uint8Array(12))
- let data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(payload)))
- if(c===channel&&c.open)c.send({iv:Array.from(iv),data})
- }catch{if(channel===c)c.close()}
+ await call('/auth/v1/otp',{email:el('email').value.trim(),create_user:true})
+ localStorage.relayRequested=el('email').value.trim().toLowerCase()
+ notice('Chờ email','Mở thư Supabase trên máy này, bấm Confirm your mail hoặc Log In. Kiểm tra thư rác nếu chưa thấy. Dịch vụ mặc định chỉ gửi tới email thuộc nhóm quản trị.')
+ }catch(e){notice('Chưa gửi được',e.status===429?'Đã tới giới hạn gửi email. Hãy thử lại sau.':'Kiểm tra mạng và email tài khoản Supabase.')}finally{b.disabled=false}
 }
-function pushSync(){if(channel?.open){statusPair('Đang gửi','Đang đối chiếu tiến độ…');sendSync({progress:snapshot()})}}
-function waiting(){statusPair('Chờ máy kia','Mở Relay trên cả hai máy. Nếu chờ lâu, kiểm tra mã, đóng tab Relay trùng và thử đổi mạng.')}
-function bind(c){
- if(c.peer!==remote||channel){c.close();return}
- channel=c
- let drop=()=>{if(channel===c){channel=null;waiting()}}
- c.on('close',drop);c.on('error',drop)
- c.on('open',()=>{if(c===channel)pushSync()})
- c.on('data',async packet=>{
- if(channel!==c)return
+async function receive(){
+ const hash=new URLSearchParams(location.hash.slice(1))
+ if(!hash.has('access_token')&&!hash.has('error'))return
+ history.replaceState(null,'',location.pathname)
+ el('pair').open=true
  try{
- let bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(packet.iv)},key,packet.data)
- if(channel!==c)return
- let msg=JSON.parse(new TextDecoder().decode(bytes))
- if(msg.progress){merge(msg.progress);await sendSync({ack:snapshot()})}
- if(msg.ack){merge(msg.ack);lastAck=new Date().toLocaleTimeString('vi-VN');statusPair('Đã đồng bộ','Lần xác nhận gần nhất lúc '+lastAck+'. Giữ cả hai trang mở để nhận thay đổi.');el('privateCode').hidden=true}
- }catch{c.close();drop()}
- })
- setTimeout(()=>{if(channel===c&&!c.open){c.close();drop()}},14000)
+ let token=hash.get('access_token'),refresh=hash.get('refresh_token')
+ if(!token||!refresh)throw Error()
+ const res=await fetch(base+'/auth/v1/user',{headers:{apikey:apiKey,Authorization:'Bearer '+token}})
+ if(!res.ok)throw Error()
+ let user=await res.json()
+ if(s.cloudOwner&&s.cloudOwner!==user.id)return notice('Khác tài khoản','Hãy dùng email đã liên kết với tiến độ trên máy này.')
+ if(!user.email||!user.email_confirmed_at||user.email.toLowerCase()!==localStorage.relayRequested)return notice('Cần xác nhận lại','Mở liên kết bằng trình duyệt đã yêu cầu đăng nhập trên thiết bị này. Nếu cần hãy yêu cầu thư mới.')
+ el('mailForm').hidden=true
+ let b=el('approve');b.hidden=false;b.textContent='Đồng bộ với '+user.email
+ notice('Xác nhận tài khoản','Bấm nút trên để gộp tiến độ vào tài khoản của bạn.')
+ b.onclick=()=>{
+ s.cloudOwner=user.id;save()
+ login({access_token:token,refresh_token:refresh,expires_at:Math.floor(Date.now()/1000)+Number(hash.get('expires_in')||3600),user:{id:user.id,email:user.email}})
+ localStorage.removeItem('relayRequested');b.hidden=true;pushSync()
+ }
+ }catch{notice('Liên kết không hợp lệ','Hãy yêu cầu liên kết mới và mở bằng cùng trình duyệt.')}
 }
-function dial(){
- if(peer?.open&&!channel&&cfg.side===1)bind(peer.connect(remote,{reliable:true}))
+el('logout').onclick=async()=>{
+ if(busy||!confirm('Đăng xuất khỏi cloud? Tiến độ vẫn còn trên máy này.'))return
+ let token=session.access_token
+ localStorage.removeItem('relaySession');session=null
+ try{await fetch(base+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:apiKey,Authorization:'Bearer '+token},signal:AbortSignal.timeout(3500)})}catch{}
+ location.reload()
 }
-async function startPair(){
- let id=++epoch
- clearInterval(watchdog);channel=null;peer?.destroy();peer=null
- for(let k of ['setup','join'])el(k).hidden=true
- for(let k of ['paired','retry'])el(k).hidden=false
- el('displayCode').textContent=cfg.code.match(/.{4}/g).join('-')
- statusPair('Đang kết nối','Đang thiết lập kết nối mã hóa qua PeerJS…')
+function stable(data){return JSON.stringify(data,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v)}
+async function exchange(){
+ if(session.user.id!==s.cloudOwner)throw {status:401}
+ if(session.expires_at*1000<Date.now()+60000)login(await call('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token}))
+ const url='/rest/v1/relay_progress'
+ for(let attempt=0;attempt<5;attempt++){
+ let [row]=await call(url+'?select=version,progress',undefined,'GET',true)
+ if(row)merge(row.progress)
+ let data=snapshot()
+ if(row&&stable(data)===stable(row.progress))return
  try{
- await loadPeer()
- let hash=async label=>crypto.subtle.digest('SHA-256',enc.encode(label+cfg.code))
- let [room,raw]=await Promise.all([hash('relay-room:'),hash('relay-key:')])
- if(id!==epoch)return
- key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])
- let base='relay-'+hex(room).slice(0,32)+'-'
- remote=base+(1-cfg.side)
- let p=peer=new Peer(base+cfg.side,{secure:true})
- p.on('connection',c=>{if(p===peer&&cfg.side===0)bind(c);else c.close()})
- p.on('open',()=>{if(p===peer){waiting();dial()}})
- p.on('error',e=>{if(p!==peer||channel?.open)return
- if(e.type==='unavailable-id')statusPair('Trùng phiên','Đóng tab Relay trùng trên máy này rồi bấm Kết nối lại.')
- else waiting()})
- watchdog=setInterval(()=>{if(channel?.open)pushSync();else if(p.disconnected&&!p.destroyed)p.reconnect();else dial()},12000)
- }catch{statusPair('Chưa kết nối','Không tải được kết nối. Kiểm tra mạng và bấm Kết nối lại.')}
+ let changes=await call(url+(row?'?version=eq.'+row.version:''),{version:(row?.version||0)+1,progress:data},row?'PATCH':'POST',true)
+ if(changes.length)return
+ }catch(e){if(e.status!==409)throw e}
+ }
+ throw Error()
 }
-if(cfg)startPair()
-window.addEventListener('online',()=>{if(cfg&&!channel?.open)startPair()})
-document.addEventListener('visibilitychange',()=>{if(cfg&&!document.hidden){if(channel?.open)pushSync();else dial()}})
+async function pushSync(){
+ if(!session)return
+ if(busy){again=true;return}
+ busy=true
+ try{
+ do{again=false;notice('Đang đồng bộ…','Chờ xác nhận trước khi đóng trang.');await (navigator.locks?navigator.locks.request('relay-sync',async()=>{
+ let saved=JSON.parse(localStorage.getItem('relaySession')||'null')
+ if(!saved||saved.user.id!==session.user.id)throw {status:401}
+ session=saved;await exchange()
+ }):exchange())}while(again)
+ notice('Đã đồng bộ','Lần gần nhất lúc '+new Date().toLocaleTimeString('vi-VN'))
+ }catch(e){
+ if([400,401,403].includes(e.status)){localStorage.removeItem('relaySession');session=null;panel();notice('Cần đăng nhập lại','Tiến độ vẫn lưu trên máy.')}
+ else notice('Chưa đồng bộ','Đang giữ tiến độ trên máy. Relay sẽ thử lại khi có mạng.')
+ }finally{busy=false}
+}
+receive();panel();el('retry').onclick=pushSync;pushSync()
+window.addEventListener('online',pushSync)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pushSync()})
+window.addEventListener('storage',e=>{
+ if(e.key==='relaySession'){
+ let next=JSON.parse(e.newValue||'null')
+ if(!next||!session||session.user.id!==next.user.id){location.reload();return}
+ session=next
+ }
+ if(e.key==='relay1'&&e.newValue){
+ let other=JSON.parse(e.newValue)
+ if(other.cloudOwner!==s.cloudOwner)return
+ let rows={}
+ for(let t of Object.keys(other).filter(t=>/^\d+$/.test(t))){
+ rows[t]={}
+ for(let k of Object.keys(other[t]).filter(k=>/^[0-6](cn|en)$/.test(k)))rows[t][k]=[other[t][k],other[t]['v'+k]||0]
+ }
+ if(other.notes!==undefined){s.notes=other.notes;el('notes').value=other.notes}
+ for(let t in rows)for(let k of Object.keys(other[t]).filter(k=>/^[0-6]draft$/.test(k)))(s[t]??={})[k]=other[t][k]
+ el('draft').value=d[i+'draft']||''
+ merge({rows,start:other.start},false);historyList()
+ }
+})
+window.addEventListener('focus',pushSync)
+window.addEventListener('pageshow',e=>{if(e.persisted)pushSync()})
+setInterval(()=>{if(!document.hidden)pushSync()},60000)
 </script></html>
