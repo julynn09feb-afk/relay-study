@@ -6,10 +6,18 @@ body{background:linear-gradient(125deg,#fff5f7,#f4efff 55%,#ecf9f7);min-height:1
 </style>
 <header><strong>⚓ Relay</strong><span id=date></span></header><p id=warn></p>
 <section><svg viewBox="0 0 250 160" aria-hidden="true"><g fill="#fff"><ellipse cx="132" cy="136" rx="100" ry="14"/><path d="M22 45q-4-17 13-17q15-31 32 0q22 0 17 17Z"/></g><g stroke="#684f77" stroke-width="4" stroke-linejoin="round"><path fill="#fff9ee" d="M86 102V53L82 17L116 37Q134 31 151 37L182 16L180 58V102Z"/><path fill="#ffb4c5" d="M21 92H231L201 132H56Z"/><path d="M111 59v5m43-5v5m-30 6q8 11 16 0" stroke-linecap="round" fill="none"/><g fill="#fff3bf"><circle cx="82" cy="111" r="8"/><circle cx="127" cy="111" r="8"/><circle cx="172" cy="111" r="8"/></g><path d="M37 137q22 16 44 0q22 16 44 0q22 16 44 0q22 16 44 0" fill="none" stroke="#65babe"/></g><path stroke="#ffafbe" stroke-width="7" stroke-linecap="round" d="M99 73h7m53 0h7"/></svg><small>HÔM NAY · <span id=count></span></small><h1 id=topic></h1><span id=statusText></span><progress id=bar max=2></progress></section>
-<aside><b id=xp></b><b id=streak></b><b id=best></b></aside><p id=rule>+10 XP mỗi phần mỗi ngày · Hoàn thành cả hai phần của bài hôm nay để giữ streak.</p><address id=week style="font-style:normal"></address><nav><button onclick="choose(today)">Bài hôm nay</button><select id=menu aria-label="Chọn chủ đề" onchange="choose(+this.value)"></select></nav>
+<aside><b id=xp></b><b id=streak></b><b id=best></b></aside><p id=rule>+10 XP mỗi phần mỗi ngày · Hoàn thành cả hai phần của bài hôm nay để giữ streak.</p><address id=week style="font-style:normal"></address><details class="book" id="pair"><summary>🔗 Đồng bộ điện thoại và máy tính · <span id="badge">Chưa ghép</span></summary>
+<p>1. Trên máy tính, tạo mã rồi giữ trang này mở.<br>2. Trên điện thoại, mở cùng địa chỉ Relay và nhập mã bên dưới. Chỉ ghép một lần.</p>
+<p>Hai máy tự gộp bài đã học khi cùng mở trang và có mạng. XP và streak được tính lại theo ngày bắt đầu sớm hơn. Sổ tay và bài viết ở riêng từng máy.</p>
+<p id="setup"><button id="make">Tạo mã trên máy này</button></p>
+<p id="join"><input id="secret" autocomplete="off" spellcheck="false" maxlength="40" placeholder="Mã ghép 24 ký tự" style="width:100%;font:16px monospace;padding:12px;border:1px solid #d7dfdb;border-radius:12px;margin-bottom:8px"><button id="use">Ghép bằng mã</button></p>
+<p id="paired" hidden><button id="reveal">Hiện / ẩn mã</button> <button id="forget">Ngắt ghép máy này</button></p>
+<p id="privateCode" hidden><b id="displayCode" style="overflow-wrap:anywhere;user-select:all"></b> <button id="copyCode">Sao chép</button><br>Giữ kín mã. Người có mã có thể đọc và thay đổi tiến độ khi kết nối.</p>
+<p aria-live="polite" id="message"></p><button id="retry" hidden>Kết nối lại</button>
+</details><nav><button onclick="choose(today)">Bài hôm nay</button><select id=menu aria-label="Chọn chủ đề" onchange="choose(+this.value)"></select></nav>
 <main><article><h2>🌸 Ôn HSK 3</h2><p id=prompt></p><p>Đọc to và thử dịch. Thẻ có thêm từ chuyên ngành forwarding.</p><div><b id=number></b><h3 id=han lang=zh></h3><button onclick="say('han','zh-CN')">▷ Nghe câu</button><details id=answer style="margin-top:18px"><summary>Pinyin và nghĩa</summary><p id=pin></p><p id=vi></p></details></div><button id=next onclick="card=1-card;show()"></button><button class=finish id=cn onclick="toggle('cn')"></button></article>
 <article><h2>🌿 IELTS · Mục tiêu 6.5</h2><b id=part></b><div><b id=q></b><p id=phrase style="margin:12px 0"></p><button onclick="say('q','en-GB')">▷ Nghe đề</button><details id=hint style="margin-top:14px"><summary>Gợi ý trả lời</summary><p id=sample></p></details></div><p id=guide></p><textarea id=draft placeholder="Ghi ý chính bằng tiếng Anh…" oninput="d[i+'draft']=this.value;save()"></textarea><details id=check><summary>Tự kiểm tra sau khi nói</summary><p>□ Mình đã giải thích lý do và đưa ví dụ chưa?<br>□ Có dùng cụm từ đúng ngữ cảnh không?<br>□ Có kết hợp câu đơn và câu phức không?<br>□ Khi nói lại, mình có ngắt câu rõ và bớt ngập ngừng không?</p></details><button class=finish id=en onclick="toggle('en')"></button></article></main>
-<details class=book><summary>Sổ tay cá nhân và bài viết đã lưu</summary><textarea id=notes placeholder="Ghi từ mới và ví dụ của bạn…" oninput="s.notes=this.value;save()"></textarea><pre id=historyText></pre></details><footer>Tự lưu trong trình duyệt trên máy này. Giữ nguyên vị trí tệp để học tiếp.</footer>
+<details class=book><summary>Sổ tay cá nhân và bài viết đã lưu</summary><textarea id=notes placeholder="Ghi từ mới và ví dụ của bạn…" oninput="s.notes=this.value;save()"></textarea><pre id=historyText></pre></details><footer>Tự lưu trong trình duyệt trên máy này. Ghép hai máy để đồng bộ tiến độ khi cả hai cùng mở Relay.</footer>
 <script>
 const lessons=`Hỏi cước biển|请问，海运费是多少？|Qǐngwèn, hǎiyùnfèi shì duōshao?|Cho hỏi cước biển là bao nhiêu?|请告诉我起运港和目的港。|Qǐng gàosu wǒ qǐyùngǎng hé mùdìgǎng.|Vui lòng cho tôi biết cảng đi và cảng đích.|Do you usually compare prices before buying something?|shop around · so sánh giá ở nhiều nơi|I usually shop around for electronics. Last month I saved nearly a third on a headset by checking two other stores.
 Thông tin hàng hóa|这批货有多重？|Zhè pī huò yǒu duō zhòng?|Lô hàng này nặng bao nhiêu?|一共有多少箱？|Yígòng yǒu duōshao xiāng?|Tổng cộng có bao nhiêu thùng?|Why is accurate information important in international trade?|avoid unnecessary delays · tránh chậm trễ không cần thiết|Accurate details help companies avoid unnecessary delays. For instance, if a shipper gives the wrong weight, a forwarder may need to book a different truck.
@@ -22,10 +30,10 @@ const el=id=>document.getElementById(id),now=new Date(),day=Math.floor(Date.UTC(
 let s={},i,card
 try{s=JSON.parse(localStorage.relay1)||{}}catch{}
 s.start??=day
-const today=((day-s.start)%7+7)%7,d=s[day]??={}
+let today=((day-s.start)%7+7)%7,d=s[day]??={}
 function save(){try{localStorage.relay1=JSON.stringify(s)}catch{el('warn').textContent='Trình duyệt đang chặn lưu dữ liệu.'}}
 function say(id,lang){if(!window.speechSynthesis)return alert('Trình duyệt chưa hỗ trợ đọc câu.');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(el(id).textContent);u.lang=lang;u.rate=.85;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))alert('Kiểm tra giọng đọc '+lang+' trên máy.')};speechSynthesis.speak(u)}
-function toggle(k){d[i+k]=!d[i+k];save();update()}
+function toggle(k){d[i+k]=!d[i+k];d['v'+i+k]=Math.max(Date.now(),(d['v'+i+k]||0)+1);save();update();pushSync()}
 function stats(){
 let xp=0,run=0,best=0,last=-1,won=new Set()
 for(const t of Object.keys(s).filter(k=>/^\d+$/.test(k)).map(Number).sort((a,b)=>a-b)){
@@ -59,4 +67,120 @@ el('topic').textContent=lessons[today][0]
 lessons.forEach((a,m)=>el('menu').add(new Option((m+1)+'. '+a[0],m)))
 choose(today);save();historyList()
 setInterval(()=>{if(new Date().toDateString()!==now.toDateString())location.reload()},30000)
+
+// A version per exercise lets an explicit undo propagate after reconnection.
+function snapshot(){
+ let rows={}
+ for(let t in s)if(/^\d{1,6}$/.test(t)){
+ let r=s[t],out={}
+ for(let k in r)if(/^[0-6](cn|en)$/.test(k))out[k]=[!!r[k],r['v'+k]||0]
+ if(Object.keys(out).length)rows[t]=out
+ }
+ return {start:s.start,rows}
+}
+function merge(p){
+ if(!Number.isInteger(p.start)||p.start<1||!p.rows)throw Error()
+ let old=today
+ s.start=Math.min(p.start,s.start)
+ for(let [t,row] of Object.entries(p.rows)){
+ if(!/^\d{1,6}$/.test(t))continue
+ let r=s[t]??={}
+ for(let [k,v] of Object.entries(row)){
+ if(!/^[0-6](cn|en)$/.test(k)||!Array.isArray(v)||typeof v[0]!=='boolean'||!Number.isSafeInteger(v[1])||v[1]<0)continue
+ let prev=r['v'+k]||0
+ if(!(k in r)||v[1]>prev||(prev===v[1]&&v[0])){r[k]=v[0];r['v'+k]=v[1]}
+ }
+ }
+ today=((day-s.start)%7+7)%7
+ el('count').textContent='NGÀY '+(today+1)+'/7'
+ el('topic').textContent=lessons[today][0]
+ if(old!==today&&i===old)choose(today)
+ save();update()
+}
+let cfg,peer,channel,key,remote,loading,watchdog,lastAck='',epoch=0
+try{cfg=JSON.parse(localStorage.relayPair)}catch{}
+function statusPair(title,msg){el('badge').textContent=title;el('message').textContent=msg}
+function configure(code,side){
+ if(!/^[0-9a-f]{24}$/.test(code))return statusPair('Kiểm tra mã','Nhập đủ 24 ký tự trong mã trên máy kia.')
+ try{localStorage.relayPair=JSON.stringify({code,side})}catch{return statusPair('Lỗi','Hãy bật lưu dữ liệu trong trình duyệt.')}
+ cfg={code,side};el('secret').value='';startPair()
+ el('privateCode').hidden=side!==0
+}
+el('make').onclick=()=>configure(hex(crypto.getRandomValues(new Uint8Array(12))),0)
+el('use').onclick=()=>configure(el('secret').value.toLowerCase().replace(/[\s-]/g,''),1)
+el('reveal').onclick=()=>el('privateCode').hidden=!el('privateCode').hidden
+el('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(cfg.code);el('copyCode').textContent='Đã chép'}catch{el('copyCode').textContent='Chọn và chép mã thủ công'}}
+el('forget').onclick=()=>{if(confirm('Ngắt kết nối trên máy này? Các bài đã học vẫn được giữ.')){localStorage.removeItem('relayPair');location.reload()}}
+el('retry').onclick=()=>startPair()
+const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')
+const enc=new TextEncoder()
+function loadPeer(){
+ if(window.Peer)return Promise.resolve()
+ return loading??=new Promise((ok,fail)=>{
+ let script=document.createElement('script')
+ script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'
+ script.crossOrigin='anonymous'
+ script.integrity='sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu'
+ script.onload=ok;script.onerror=()=>{loading=null;fail()};document.head.append(script)
+ })
+}
+async function sendSync(payload){
+ let c=channel
+ if(!c?.open)return
+ try{
+ let iv=crypto.getRandomValues(new Uint8Array(12))
+ let data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(payload)))
+ if(c===channel&&c.open)c.send({iv:Array.from(iv),data})
+ }catch{if(channel===c)c.close()}
+}
+function pushSync(){if(channel?.open){statusPair('Đang gửi','Đang đối chiếu tiến độ…');sendSync({progress:snapshot()})}}
+function waiting(){statusPair('Chờ máy kia','Mở Relay trên cả hai máy. Nếu chờ lâu, kiểm tra mã, đóng tab Relay trùng và thử đổi mạng.')}
+function bind(c){
+ if(c.peer!==remote||channel){c.close();return}
+ channel=c
+ let drop=()=>{if(channel===c){channel=null;waiting()}}
+ c.on('close',drop);c.on('error',drop)
+ c.on('open',()=>{if(c===channel)pushSync()})
+ c.on('data',async packet=>{
+ if(channel!==c)return
+ try{
+ let bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(packet.iv)},key,packet.data)
+ if(channel!==c)return
+ let msg=JSON.parse(new TextDecoder().decode(bytes))
+ if(msg.progress){merge(msg.progress);await sendSync({ack:snapshot()})}
+ if(msg.ack){merge(msg.ack);lastAck=new Date().toLocaleTimeString('vi-VN');statusPair('Đã đồng bộ','Lần xác nhận gần nhất lúc '+lastAck+'. Giữ cả hai trang mở để nhận thay đổi.');el('privateCode').hidden=true}
+ }catch{c.close();drop()}
+ })
+ setTimeout(()=>{if(channel===c&&!c.open){c.close();drop()}},14000)
+}
+function dial(){
+ if(peer?.open&&!channel&&cfg.side===1)bind(peer.connect(remote,{reliable:true}))
+}
+async function startPair(){
+ let id=++epoch
+ clearInterval(watchdog);channel=null;peer?.destroy();peer=null
+ for(let k of ['setup','join'])el(k).hidden=true
+ for(let k of ['paired','retry'])el(k).hidden=false
+ el('displayCode').textContent=cfg.code.match(/.{4}/g).join('-')
+ statusPair('Đang kết nối','Đang thiết lập kết nối mã hóa qua PeerJS…')
+ try{
+ await loadPeer()
+ let hash=async label=>crypto.subtle.digest('SHA-256',enc.encode(label+cfg.code))
+ let [room,raw]=await Promise.all([hash('relay-room:'),hash('relay-key:')])
+ if(id!==epoch)return
+ key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])
+ let base='relay-'+hex(room).slice(0,32)+'-'
+ remote=base+(1-cfg.side)
+ let p=peer=new Peer(base+cfg.side,{secure:true})
+ p.on('connection',c=>{if(p===peer&&cfg.side===0)bind(c);else c.close()})
+ p.on('open',()=>{if(p===peer){waiting();dial()}})
+ p.on('error',e=>{if(p!==peer||channel?.open)return
+ if(e.type==='unavailable-id')statusPair('Trùng phiên','Đóng tab Relay trùng trên máy này rồi bấm Kết nối lại.')
+ else waiting()})
+ watchdog=setInterval(()=>{if(channel?.open)pushSync();else if(p.disconnected&&!p.destroyed)p.reconnect();else dial()},12000)
+ }catch{statusPair('Chưa kết nối','Không tải được kết nối. Kiểm tra mạng và bấm Kết nối lại.')}
+}
+if(cfg)startPair()
+window.addEventListener('online',()=>{if(cfg&&!channel?.open)startPair()})
+document.addEventListener('visibilitychange',()=>{if(cfg&&!document.hidden){if(channel?.open)pushSync();else dial()}})
 </script></html>
