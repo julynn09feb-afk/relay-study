@@ -6,15 +6,21 @@ body{background:linear-gradient(125deg,#fff5f7,#f4efff 55%,#ecf9f7);min-height:1
 </style>
 <header><strong>⚓ Relay</strong><span id=date></span></header><p id=warn></p>
 <section><svg viewBox="0 0 250 160" aria-hidden="true"><g fill="#fff"><ellipse cx="132" cy="136" rx="100" ry="14"/><path d="M22 45q-4-17 13-17q15-31 32 0q22 0 17 17Z"/></g><g stroke="#684f77" stroke-width="4" stroke-linejoin="round"><path fill="#fff9ee" d="M86 102V53L82 17L116 37Q134 31 151 37L182 16L180 58V102Z"/><path fill="#ffb4c5" d="M21 92H231L201 132H56Z"/><path d="M111 59v5m43-5v5m-30 6q8 11 16 0" stroke-linecap="round" fill="none"/><g fill="#fff3bf"><circle cx="82" cy="111" r="8"/><circle cx="127" cy="111" r="8"/><circle cx="172" cy="111" r="8"/></g><path d="M37 137q22 16 44 0q22 16 44 0q22 16 44 0q22 16 44 0" fill="none" stroke="#65babe"/></g><path stroke="#ffafbe" stroke-width="7" stroke-linecap="round" d="M99 73h7m53 0h7"/></svg><small>HÔM NAY · <span id=count></span></small><h1 id=topic></h1><span id=statusText></span><progress id=bar max=2></progress></section>
-<aside><b id=xp></b><b id=streak></b><b id=best></b></aside><p id=rule>+10 XP mỗi phần mỗi ngày · Hoàn thành cả hai phần của bài hôm nay để giữ streak.</p><address id=week style="font-style:normal"></address><details class="book" id="pair"><summary>☁️ Tiến độ trên cloud · <span id="badge">Chỉ lưu trên máy</span></summary>
+<aside><b id=xp></b><b id=streak></b><b id=best></b></aside><p id=rule>+10 XP mỗi phần mỗi ngày · Giữ streak bằng cách học một cấp tiếng Trung và một kỹ năng IELTS trong chủ đề hôm nay. Reading bất kỳ cũng được tính.</p><address id=week style="font-style:normal"></address><details class="book" id="pair"><summary>☁️ Tiến độ trên cloud · <span id="badge">Chỉ lưu trên máy</span></summary>
 <div id="authPanel"><p>Dùng email của tài khoản quản trị Supabase trên cả hai máy. Trên mỗi máy, mở thư bằng trình duyệt dùng để học rồi bấm xác nhận trên trang Relay. Sau khi xác nhận, Relay sẽ gộp tiến độ trên máy với tài khoản này. Sổ tay và bài viết vẫn lưu riêng.</p>
 <form id="mailForm"><input type=email required autocomplete=email id="email" placeholder="Email của bạn"><button>Gửi liên kết đăng nhập</button></form>
 <label id="verifyLabel" hidden>Nhập lại email đã nhận liên kết để xác nhận trên trình duyệt này.<input type="email" autocomplete="off" placeholder="Email nhận liên kết" id="verifyEmail"></label><button class="finish" id="approve" hidden>Xác nhận đồng bộ</button></div>
 <p hidden id="account"><span id="me"></span> <button id="retry">Đồng bộ ngay</button> <button id="logout">Đăng xuất</button></p>
 <p id="message" aria-live="polite"></p></details><style>#pair input{border:1px solid #ddd;border-radius:10px;padding:12px;font:inherit;width:100%;margin:8px 0}#pair div{background:#f7f2ff;margin-top:12px}#pair p{overflow-wrap:anywhere}</style><nav><button onclick="choose(today)">Bài hôm nay</button><select id=menu aria-label="Chọn chủ đề" onchange="choose(+this.value)"></select></nav>
-<main><article><h2>🌸 Ôn HSK 3</h2><p id=prompt></p><p>Đọc to và thử dịch. Thẻ có thêm từ chuyên ngành forwarding.</p><div><b id=number></b><h3 id=han lang=zh></h3><button onclick="say('han','zh-CN')">▷ Nghe câu</button><details id=answer style="margin-top:18px"><summary>Pinyin và nghĩa</summary><p id=pin></p><p id=vi></p></details></div><button id=next onclick="card=1-card;show()"></button><button class=finish id=cn onclick="toggle('cn')"></button></article>
-<article><h2>🌿 IELTS · Mục tiêu 6.5</h2><b id=part></b><div><b id=q></b><p id=phrase style="margin:12px 0"></p><button onclick="say('q','en-GB')">▷ Nghe đề</button><details id=hint style="margin-top:14px"><summary>Gợi ý trả lời</summary><p id=sample></p></details></div><p id=guide></p><textarea id=draft placeholder="Ghi ý chính bằng tiếng Anh…" oninput="d[i+'draft']=this.value;save()"></textarea><details id=check><summary>Tự kiểm tra sau khi nói</summary><p>□ Mình đã giải thích lý do và đưa ví dụ chưa?<br>□ Có dùng cụm từ đúng ngữ cảnh không?<br>□ Có kết hợp câu đơn và câu phức không?<br>□ Khi nói lại, mình có ngắt câu rõ và bớt ngập ngừng không?</p></details><button class=finish id=en onclick="toggle('en')"></button></article></main>
-<details class=book><summary>Sổ tay cá nhân và bài viết đã lưu</summary><textarea id=notes placeholder="Ghi từ mới và ví dụ của bạn…" oninput="s.notes=this.value;save()"></textarea><pre id=historyText></pre></details><footer>Tự lưu trong trình duyệt trên máy này. Dùng cùng một email để đồng bộ tiến độ qua cloud.</footer>
+<nav id=tabs aria-label="Kỹ năng"><button>🌸 Tiếng Trung</button><button>Speaking</button><button>Listening</button><button>Reading</button><button>Writing</button><button>📒 Sổ tay</button></nav>
+<main id=home><article><h2>🌸 Tiếng Trung · Forwarding</h2><p id=prompt></p><div><b id=number></b><h3 id=han lang=zh></h3><button onclick="say('han','zh-CN')">▷ Nghe câu</button><details id=answer style="margin-top:18px"><summary>Pinyin và nghĩa</summary><p id=pin></p><p id=vi></p></details></div><button id=next onclick="card=1-card;show()"></button><button id=cnSave>＋ Lưu câu</button><button class=finish id=cn onclick="toggle('cn')"></button></article>
+<article><h2>🌿 IELTS Academic · 6.5</h2><b id=part></b><div><b id=q></b><p id=phrase style="margin:12px 0"></p><button onclick="say('q','en-GB')">▷ Nghe đề</button><details id=hint><summary>Gợi ý mở bài</summary><p id=sample></p></details></div><p id=guide></p><textarea id=draft placeholder="Ghi ý chính bằng tiếng Anh…" oninput="d[i+'draft']=this.value;save()"></textarea><details id=check><summary>Tự kiểm tra sau khi nói</summary><p>□ Mình đã giải thích lý do và đưa ví dụ chưa?<br>□ Có dùng cụm từ đúng ngữ cảnh không?<br>□ Có kết hợp câu đơn và câu phức không?<br>□ Khi nói lại, mình có ngắt câu rõ và bớt ngập ngừng không?</p></details><button class=finish id=en onclick="toggle('en')"></button></article></main>
+<article id=lab></article>
+<details class=book id=legacy><summary>Ghi chú tự do và bài Speaking đã lưu</summary><textarea id=notes placeholder="Ghi từ mới và ví dụ của bạn…" oninput="s.notes=this.value;save()"></textarea><pre id=historyText></pre></details>
+<footer>Tiến độ và XP có thể đồng bộ qua cloud. Sổ tay, câu trả lời và bản nháp lưu trên trình duyệt này.</footer>
+<style>
+[hidden]{display:none!important}#tabs{justify-content:flex-start;gap:6px;margin:14px 0}#tabs button{flex:1 0 auto;padding:10px;font-size:15px}#tabs [aria-pressed=true],button.selected{background:#70529b;color:white}#home{display:none}#lab{margin:15px 0;padding:clamp(14px,3vw,30px)}#lab div{flex:none;padding:17px;border-radius:16px;background:#f5f1ff}#lab .mint{background:#e3f6ef}#lab .rose{background:#ffedf2}#lab h3{font:600 20px/1.5 "Segoe UI",sans-serif;margin:0}#lab p{margin:7px 0}#lab nav{justify-content:flex-start;gap:7px;margin:0}#lab details{padding:10px 0}#lab button{margin:3px 0}#lab input,#lab select{min-width:0;max-width:100%;width:100%;font:inherit;padding:11px;border:1px solid #dcd5e7;border-radius:12px;margin:6px 0;background:white;color:inherit}#lab small{letter-spacing:0;color:#67577d}#lab label{display:block;margin:10px 0}#lab .zh{font:600 24px/1.7 'Microsoft YaHei',sans-serif}#lab .passage{font:18px/1.75 Georgia,serif;background:#fffbf1}#lab .passage p{margin:16px 0}#lab .note{white-space:pre-wrap;overflow-wrap:anywhere}#lab textarea{min-height:110px}#lab #essay{min-height:290px;line-height:1.7}#lab output{display:block;white-space:pre-wrap;overflow-wrap:anywhere}#lab table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}#lab .result{font-weight:600;color:#166755}#lab audio{width:100%}#lab .wrong{color:#923441}#lab .right{color:#126646}#lab .end{margin-top:auto}#lab :focus-visible{outline:3px solid #947cc1}
+</style>
 <script>
 const lessons=`Hỏi cước biển|请问，海运费是多少？|Qǐngwèn, hǎiyùnfèi shì duōshao?|Cho hỏi cước biển là bao nhiêu?|请告诉我起运港和目的港。|Qǐng gàosu wǒ qǐyùngǎng hé mùdìgǎng.|Vui lòng cho tôi biết cảng đi và cảng đích.|Do you usually compare prices before buying something?|shop around · so sánh giá ở nhiều nơi|I usually shop around for electronics. Last month I saved nearly a third on a headset by checking two other stores.
 Thông tin hàng hóa|这批货有多重？|Zhè pī huò yǒu duō zhòng?|Lô hàng này nặng bao nhiêu?|一共有多少箱？|Yígòng yǒu duōshao xiāng?|Tổng cộng có bao nhiêu thùng?|Why is accurate information important in international trade?|avoid unnecessary delays · tránh chậm trễ không cần thiết|Accurate details help companies avoid unnecessary delays. For instance, if a shipper gives the wrong weight, a forwarder may need to book a different truck.
@@ -30,29 +36,31 @@ s.start??=day
 let today=((day-s.start)%7+7)%7,d=s[day]??={}
 function save(){try{localStorage.relay1=JSON.stringify(s)}catch{el('warn').textContent='Trình duyệt đang chặn lưu dữ liệu.'}}
 function say(id,lang){if(!window.speechSynthesis)return alert('Trình duyệt chưa hỗ trợ đọc câu.');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(el(id).textContent);u.lang=lang;u.rate=.85;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))alert('Kiểm tra giọng đọc '+lang+' trên máy.')};speechSynthesis.speak(u)}
-function toggle(k){d[i+k]=!d[i+k];d['v'+i+k]=Math.max(Date.now(),(d['v'+i+k]||0)+1);save();update();pushSync()}
+function completion(r,m){return Number(['cn','zh1','zh2'].some(k=>r[m+k]))+Number(['en','listen','write1','write2'].some(k=>r[m+k])||[0,1,2].some(n=>r['0read'+n]))}
+function lessonKey(k){return (k.startsWith('read')?0:i)+k}
+function toggle(k){let key=lessonKey(k);d[key]=!d[key];d['v'+key]=Math.max(Date.now(),(d['v'+key]||0)+1);save();update();pushSync()}
 function stats(){
 let xp=0,run=0,best=0,last=-1,won=new Set()
 for(const t of Object.keys(s).filter(k=>/^\d+$/.test(k)).map(Number).sort((a,b)=>a-b)){
 let r=s[t],m=((t-s.start)%7+7)%7
-xp+=10*Object.keys(r).filter(k=>/^[0-6](cn|en)$/.test(k)&&r[k]).length
-if(r[m+'cn']&&r[m+'en']){won.add(t);run=last===t-1?run+1:1;last=t;best=Math.max(best,run)}
+xp+=10*Object.keys(r).filter(k=>/^[0-6](cn|en|zh[12]|listen|read[0-2]|write[12])$/.test(k)&&r[k]).length
+if(completion(r,m)===2){won.add(t);run=last===t-1?run+1:1;last=t;best=Math.max(best,run)}
 }
 el('xp').textContent='⭐ '+xp+' XP'
 el('streak').textContent='🔥 Streak '+(last>=day-1?run:0)+' ngày'
 el('best').textContent='🏆 Kỷ lục '+best+' ngày'
 el('week').innerHTML=Array.from({length:7},(_,k)=>{let t=day-6+k;return '<span class="'+(won.has(t)?'yes':'')+'">'+new Date(t*86400000).toLocaleDateString('vi-VN',{day:'numeric',month:'numeric',timeZone:'UTC'})+'<br>'+(won.has(t)?'💚':'♡')+'</span>'}).join('')
 }
-function update(){stats();let n=Number(!!d[today+'cn'])+Number(!!d[today+'en'])
+function update(){stats();let n=completion(d,today)
 el('bar').value=n;el('statusText').textContent=n+'/2 phần hoàn thành'+(n===2?' · Hẹn bạn ngày mai!':'')
-for(let k of ['cn','en'])el(k).textContent=d[i+k]?'✓ Đã học · Hoàn tác':'Đánh dấu đã học'}
+for(let k of ['cn','en','zh1','zh2','listen','read0','read1','read2','write1','write2'])if(el(k))el(k).textContent=d[lessonKey(k)]?'✓ Đã học · Hoàn tác':'Đánh dấu đã học'}
 function choose(m){
 el('prompt').textContent=['Ôn 多少 · Hỏi giá cước tuyến Cát Lái – Singapore.','Ôn 多重 và 一共 · Hỏi trọng lượng và số kiện.','Ôn 从…到… · Thử đổi cảng đi và cảng đến.','Ôn 还有 và 帮 · Nhờ đại lý giữ chỗ tuần sau.','Ôn 对吗 · Xác nhận địa chỉ trên bản nháp B/L.','Ôn 就 · Hứa báo ngay khi có lịch tàu mới.','Ôn 收到 · Hỏi đại lý đã nhận báo giá chưa.'][m]
 el('part').textContent='Speaking · Part '+[1,3,2,1,3,2,3][m]
-el('check').open=false;i=m;card=0;el('menu').value=i;el('hint').open=false;el('draft').value=d[i+'draft']||'';show();update()}
+el('check').open=false;i=m;card=0;el('menu').value=i;el('hint').open=false;el('draft').value=d[i+'draft']||'';show();reading=[0,1,2,0,1,2,0][i];render()}
 function show(){let a=lessons[i],j=1+3*card
 for(let [k,v] of Object.entries({number:'Thẻ '+(card+1)+'/2',han:a[j],pin:a[j+1],vi:a[j+2],q:a[7],phrase:a[8],sample:a[9],next:card?'← Thẻ trước':'Thẻ tiếp theo →',guide:'Thử nói '+([2,5].includes(i)?'1–2 phút':'30–45 giây')+' rồi ghi lại ý chính.'}))el(k).textContent=v
-el('answer').open=false}
+el('answer').open=false;el('cnSave').textContent='＋ Lưu câu'}
 function historyList(){let rows=[]
 for(let t of Object.keys(s).filter(x=>/^\d+$/.test(x)).reverse())lessons.forEach((a,m)=>{let v=s[t][m+'draft'];if(v)rows.push(new Date(t*86400000).toLocaleDateString('vi-VN',{timeZone:'UTC'})+' · '+a[0]+'\n'+v)})
 el('historyText').textContent=rows.join('\n\n')}
@@ -62,6 +70,158 @@ el('date').textContent=now.toLocaleDateString('vi-VN',{weekday:'long',year:'nume
 el('count').textContent='NGÀY '+(today+1)+'/7'
 el('topic').textContent=lessons[today][0]
 lessons.forEach((a,m)=>el('menu').add(new Option((m+1)+'. '+a[0],m)))
+const splitRows=x=>x.split('\n').map(y=>y.split('|'))
+const chinese=splitRows(`这份报价包括哪些费用？|Zhè fèn bàojià bāokuò nǎxiē fèiyòng?|Báo giá này gồm những phí nào?|除了海运费以外，还包括报关费。|Chúle hǎiyùnfèi yǐwài, hái bāokuò bàoguānfèi.|Ngoài cước biển còn gồm phí khai hải quan.|除了…以外，还…|Ngoài A còn B. Nêu rõ phí đã bao gồm.|如果运费上涨，报价还有效吗？|Rúguǒ yùnfèi shàngzhǎng, bàojià hái yǒuxiào ma?|Nếu cước tăng thì báo giá còn hiệu lực không?|只要您在周五前确认，我们就按原价安排。|Zhǐyào nín zài zhōuwǔ qián quèrèn, wǒmen jiù àn yuánjià ānpái.|Chỉ cần xác nhận trước thứ Sáu, bên tôi sẽ sắp xếp theo giá cũ.|只要…就…|Nêu điều kiện đủ để giữ giá. Thử đổi hạn sang thứ Tư.
+需要提供什么资料？|Xūyào tígōng shénme zīliào?|Cần cung cấp thông tin gì?|请把每箱的尺寸和重量发给我。|Qǐng bǎ měi xiāng de chǐcùn hé zhòngliàng fā gěi wǒ.|Vui lòng gửi kích thước và cân nặng của từng thùng.|把|Đặt vật cần xử lý trước động từ. Thử yêu cầu gửi phiếu đóng gói.|为什么实际费用比预计的高？|Wèishénme shíjì fèiyòng bǐ yùjì de gāo?|Vì sao phí thực tế cao hơn dự tính?|由于包装发生了变化，我们需要重新计算体积。|Yóuyú bāozhuāng fāshēng le biànhuà, wǒmen xūyào chóngxīn jìsuàn tǐjī.|Do bao bì thay đổi, chúng tôi cần tính lại thể tích.|由于|Đưa nguyên nhân lên đầu câu trong lời giải thích trang trọng.
+还有更快的船吗？|Hái yǒu gèng kuài de chuán ma?|Có chuyến nào nhanh hơn không?|这班船比上次的早到两天。|Zhè bān chuán bǐ shàng cì de zǎo dào liǎng tiān.|Chuyến này đến sớm hơn chuyến trước hai ngày.|比|So sánh hai chuyến, đặt mức chênh lệch sau động từ.|您建议我们选哪条航线？|Nín jiànyì wǒmen xuǎn nǎ tiáo hángxiàn?|Anh chị đề xuất tuyến nào?|虽然直航的费用较高，但是能减少中转风险。|Suīrán zhíháng de fèiyòng jiào gāo, dànshì néng jiǎnshǎo zhōngzhuǎn fēngxiǎn.|Dù phí đi thẳng cao hơn, phương án này giúp giảm rủi ro chuyển tải.|虽然…但是…|Thừa nhận điểm bất lợi rồi nêu lợi ích.
+今天能确认舱位吗？|Jīntiān néng quèrèn cāngwèi ma?|Hôm nay xác nhận được chỗ không?|我先联系船公司，再给您答复。|Wǒ xiān liánxì chuán gōngsī, zài gěi nín dáfù.|Tôi liên hệ hãng tàu trước rồi trả lời anh chị.|先…再…|Nêu hai bước theo thứ tự. Thử đổi thành kiểm tra giá rồi đặt chỗ.|如果没有舱位怎么办？|Rúguǒ méiyǒu cāngwèi zěnme bàn?|Nếu hết chỗ thì làm sao?|为了避免耽误交货，我们建议同时考虑其他船期。|Wèile bìmiǎn dānwu jiāohuò, wǒmen jiànyì tóngshí kǎolǜ qítā chuánqī.|Để tránh trễ giao hàng, chúng tôi đề nghị cân nhắc thêm lịch tàu khác.|为了|Đặt mục đích trước đề xuất dự phòng.
+收货人的名字写错了。|Shōuhuòrén de míngzi xiě cuò le.|Tên người nhận bị ghi sai.|请再检查一下地址是否正确。|Qǐng zài jiǎnchá yíxià dìzhǐ shìfǒu zhèngquè.|Vui lòng kiểm tra lại xem địa chỉ có đúng không.|是否|Đưa câu hỏi có hay không vào sau động từ kiểm tra.|提单已经签发了，还能改吗？|Tídān yǐjīng qiānfā le, hái néng gǎi ma?|Vận đơn đã phát hành, còn sửa được không?|能否修改取决于船公司的规定。|Néngfǒu xiūgǎi qǔjué yú chuán gōngsī de guīdìng.|Có sửa được hay không phụ thuộc quy định hãng tàu.|取决于|Nêu yếu tố quyết định thay vì hứa khi chưa biết kết quả.
+货为什么还没到？|Huò wèishénme hái méi dào?|Vì sao hàng vẫn chưa đến?|因为天气不好，所以船晚了两天。|Yīnwèi tiānqì bù hǎo, suǒyǐ chuán wǎn le liǎng tiān.|Vì thời tiết xấu nên tàu trễ hai ngày.|因为…所以…|Giải thích nguyên nhân và kết quả.|这次延误会影响交货吗？|Zhè cì yánwù huì yǐngxiǎng jiāohuò ma?|Lần chậm này có ảnh hưởng việc giao hàng không?|一旦收到新的到港时间，我们就会立即通知您。|Yídàn shōudào xīn de dàogǎng shíjiān, wǒmen jiù huì lìjí tōngzhī nín.|Ngay khi nhận giờ cập cảng mới, chúng tôi sẽ báo cho anh chị.|一旦…就…|Nêu hành động sẽ thực hiện ngay khi điều kiện xảy ra.
+你们的价格有点高。|Nǐmen de jiàgé yǒudiǎn gāo.|Giá bên bạn hơi cao.|如果您方便的话，我们可以再谈谈。|Rúguǒ nín fāngbiàn de huà, wǒmen kěyǐ zài tán tan.|Nếu anh chị tiện, mình có thể trao đổi thêm.|如果…的话|Đặt điều kiện một cách mềm mỏng.|其他公司的报价更低。|Qítā gōngsī de bàojià gèng dī.|Bên khác báo giá thấp hơn.|与其只比较价格，不如先确认服务范围。|Yǔqí zhǐ bǐjiào jiàgé, bùrú xiān quèrèn fúwù fànwéi.|Thay vì chỉ so giá, nên xác nhận phạm vi dịch vụ trước.|与其…不如…|Gợi ý một cách đánh giá khác. Hãy thêm câu hỏi xem đối thủ đã bao gồm những phí nào.`), english=splitRows(`Our first quote was eighty dollars. That was for collection alone. The revised total is ninety dollars, including packing. Please send the payment receipt to Maya by Thursday.|Revised total in dollars;90;ninety|Contact;Maya|Deadline;Thursday|quote|báo giá cho một dịch vụ cụ thể|Could you send a revised quote by noon?|Some people believe price is the most important factor when choosing a service. To what extent do you agree or disagree?|price,cost,service,quality,cheap,value|So sánh một dịch vụ giá thấp với một dịch vụ đáng tin cậy hơn. Giải thích khi nào bạn ưu tiên mỗi yếu tố.|What does the quoted rate cover?|The rate covers ocean freight, but local charges are listed separately.
+We originally planned to ship fifteen boxes, but two were damaged, leaving thirteen for collection. Each box weighs eight kilograms. Please use the side entrance next to the bakery.|Number of boxes for collection;13;thirteen|Weight per box in kilograms;8;eight|Landmark beside entrance;bakery|bulky|cồng kềnh, chiếm nhiều không gian|These chairs are bulky despite their low weight.|Some cities charge households for the amount of packaging they throw away. Do the advantages outweigh the disadvantages?|waste,packag,charge,recycl,household,plastic|Cân nhắc động lực giảm rác và gánh nặng cho gia đình thu nhập thấp. Nêu rõ bên nào quan trọng hơn.|Could you check the dimensions again?|Certainly. Are those measurements for one carton or the whole shipment?
+The direct service leaves on Tuesday, but it is full. We booked the Thursday departure instead. The crossing takes six days. You can collect your tickets at the harbour office opposite the museum.|Booked departure day;Thursday|Duration in days;6;six|Building opposite office;museum|transit time|thời gian vận chuyển giữa hai điểm|A direct sailing could cut transit time by two days.|Some people prefer faster transport while others want cheaper public transport. Discuss both views and give your opinion.|transport,travel,fare,speed,train,cost,bus|Nêu lý do của người đi làm và người có ngân sách thấp, rồi bảo vệ lựa chọn của bạn.|Can you guarantee the arrival date?|It is an estimate. I can check the latest schedule and update you this afternoon.
+Your reservation is under the name Wilson. We moved the briefing from room twelve to room twenty. Please bring a passport rather than a driving licence. The office opens at nine.|Family name;Wilson|Final room number;20;twenty|Required document;passport|secure a booking|giữ được chỗ sau khi đã sắp xếp hoặc xác nhận|We paid a deposit to secure a booking.|Online booking has replaced face-to-face service in many industries. Is this a positive or negative development?|online,book,service,access,customer,digital|Đưa ra đánh giá tổng thể rồi dùng ví dụ về sự tiện lợi và khả năng tiếp cận của người cao tuổi.|Is there space on the next sailing?|I will check availability and send you two options before lunch.
+We received the invoice yesterday, so there is no need to resend it. The missing document is the certificate. Please correct the city to Bristol and send a copy by Friday, not Monday.|Missing document;certificate|Correct city;Bristol|Deadline;Friday|discrepancy|điểm không khớp giữa hai thông tin|We found a discrepancy between the invoice and the packing list.|Computers are increasingly used to check documents. What problems can this cause and how can they be addressed?|computer,document,error,check,automat,staff|Ghép từng rủi ro với một biện pháp cụ thể và giải thích ai chịu trách nhiệm.|Can you amend the draft bill of lading?|Please highlight the discrepancy so I can request an amendment.
+The ferry was delayed by fog, not by the strike announced yesterday. Passengers will receive a voucher worth twelve pounds. The next update will appear on the website instead of the station screens.|Cause of delay;fog|Voucher value in pounds;12;twelve|Source of next update;website|disruption|sự gián đoạn làm đảo lộn kế hoạch|We arranged a second truck to minimise disruption.|Some people think transport companies should always compensate customers for delays. To what extent do you agree or disagree?|delay,compensat,refund,transport,passenger,carrier|Phân biệt nguyên nhân có thể kiểm soát và nguyên nhân khách quan. Giải thích nguyên tắc bồi thường của bạn.|Why was I not informed earlier?|I am sorry for the delay. I will send an update at three even if the schedule is still uncertain.
+Our survey ran for three weeks. Of the sixty customers we contacted, forty replied. Most wanted updates by email rather than by phone. The next survey is planned for August.|Number of replies;40;forty|Preferred channel;email;e-mail|Month of next survey;August|follow up on|hỏi lại để nắm tiến triển của việc đã trao đổi|I am calling to follow up on our quotation.|Some businesses focus on attracting new customers. Others prioritise keeping existing ones. Discuss both views and give your opinion.|customer,business,loyal,retain,attract,client|So sánh chi phí tìm khách mới với giá trị đơn hàng lặp lại. Kết luận theo giai đoạn phát triển của công ty.|Can you match another forwarder’s price?|Could we compare what each quote includes before discussing a discount?`), texts=splitRows(`The price of a shorter queue|At a busy port, a queue of stationary trucks is an obvious sign of delay. A less visible cost is the time drivers spend waiting elsewhere. When the fictional port of Northhaven introduced an appointment system, its managers initially counted only the minutes between a truck joining the entrance queue and passing through the gate. That figure fell from 42 minutes to 18 during the first month. On paper, the experiment appeared to have solved a longstanding problem.|An interview with a driver prompted the research team to widen its investigation. Drivers who arrived early risked losing their booking if they joined the queue outside their allocated time. Many therefore waited at a nearby petrol station. Others stayed at their previous delivery point until a dispatcher told them to leave. Neither interval appeared in the gate records. A shorter queue could simply mean that a period of inactivity had been moved to a different street.|To estimate the scale of the effect, researchers asked volunteers to keep diaries for a fortnight. The diaries recorded the moment each driver was ready to travel as well as the eventual time of entry. Once stops made for personal reasons had been excluded, the average saving was just nine minutes. Because the volunteers were mostly employees of large firms, the researchers cautioned against extending the result to independent drivers, whose schedules might be less flexible.|The port subsequently allowed customers to exchange unused slots through a shared calendar. A small importer could take an earlier appointment released by a larger company without making a series of telephone calls. The port retained its original gate measure but began publishing a second figure derived from driver diaries. The difference between the two figures became a useful warning that improvements at the entrance might be concealing problems elsewhere.|Gate waiting time fell by more than half in the first month.;True;A · 42 xuống 18, thấp hơn một nửa của 42.|Drivers were paid to keep diaries.;Not Given;C gọi họ là người tình nguyện nhưng không nói có thù lao hay không.|Most volunteers worked independently.;False;C · Đa số làm cho công ty lớn.|Which paragraph describes a way for companies to exchange appointments?;D;D · exchange unused slots through a shared calendar.|Drivers recorded their journeys in ___.;diaries;C · keep diaries for a fortnight.|Unused slots could be shared through a ___.;calendar;D · through a shared calendar.|Which heading best fits paragraph B?;Waiting out of sight;Moving freight by rail;A financial reward for early arrival;B · Thời gian chờ chuyển ra ngoài cổng và không được ghi nhận.
+When can a box be used again?|For a retailer choosing between disposable cartons and reusable containers, the question seems simple. If one durable container replaces many cartons, surely less material is needed. Yet a sturdy container takes more resources to manufacture. Its environmental advantage depends on the number of trips it actually completes, which can be considerably lower than the number it was designed to survive.|A grocery cooperative tested two return systems in neighbouring districts. In the first, shoppers had to bring empty containers to a collection point near the town hall. In the second, drivers picked them up when delivering the next order. Both districts charged the same deposit. After six months, a higher proportion of containers had come back in the second district. The cooperative had not recorded how often residents ordered groceries before the trial, so it could not rule out differences in shopping habits.|The returned containers also had to be washed. Initially the cooperative ran its machines every evening, even when only a handful of boxes had arrived. An engineer suggested waiting until each machine was full. The change reduced the water consumed per box but meant that more containers had to be held in reserve while the dirty ones waited to be cleaned.|A further complication concerned shape. On their outward journey, boxes were usually full of food. On the way back they carried mostly air. A folding design allowed the driver to fit more empty containers into a van, although the hinges required regular inspection. The cooperative decided to compare the systems over a full year, including the resources used to maintain the folding boxes as well as those saved on return journeys.|Both districts required an equal deposit.;True;B · Both districts charged the same deposit.|The first district returned a greater proportion of boxes.;False;B · Tỷ lệ ở khu thứ hai cao hơn.|The cooperative bought its washing machines abroad.;Not Given;C không đề cập nơi sản xuất máy.|Which paragraph identifies a missing piece of information about customers?;B;B · Không ghi tần suất mua trước thử nghiệm.|Waiting for a full load reduced the use of ___ per container.;water;C · reduced the water consumed per box.|The folding design required checks on the ___.;hinges;D · the hinges required regular inspection.|Which heading best fits paragraph C?;A saving that requires extra stock;How to calculate a deposit;Why residents stopped ordering;C · Tiết kiệm nước nhưng cần thêm hộp dự phòng.
+The trouble with precise predictions|A delivery company can tell customers that a parcel will arrive between two and four, or it can give a single time such as 3.12. The second message sounds more informative. It may, however, imply a degree of certainty that the company cannot justify. A prediction produced by a computer can be expressed to the nearest minute even when the information available to that computer is incomplete.|In a simulated delivery experiment, participants received either a single predicted time or a two-hour window. All saw the same sequence of vehicle movements. When the parcel arrived twenty minutes after the single prediction but still within the window, the group given a window expressed greater satisfaction. The study measured reactions immediately after the delivery. It did not track whether participants would use the company again.|A separate team studied the messages sent when a vehicle stopped unexpectedly. An explanation alone proved less useful to recipients than an explanation accompanied by a suggested action. For example, a customer told that a road was closed could do little with that information. A customer offered the option of collecting a parcel from a locker could make a new plan. The difference was particularly apparent among people who had arranged to leave home shortly after the scheduled delivery.|There are limits to how far this approach can be taken. Sending a fresh prediction every time a vehicle changes speed can make a service seem unreliable, even when the final delivery is on time. One proposal is to issue a notification only when a change is large enough to affect a decision. Defining that threshold remains difficult because a delay of ten minutes can matter greatly to one recipient and hardly at all to another.|Both groups saw identical vehicle movements.;True;B · the same sequence of vehicle movements.|The first study measured repeat purchases.;False;B · It did not track whether participants would use the company again.|Older customers preferred a single time.;Not Given;Không có dữ liệu so sánh độ tuổi.|Which paragraph questions how often a company should send updates?;D;D · Sending a fresh prediction every time…|Some customers could choose to collect a parcel from a ___.;locker;C · collecting a parcel from a locker.|One proposal links a notification to its effect on a ___.;decision;D · large enough to affect a decision.|Which heading best fits paragraph C?;Giving customers a practical choice;How to design a road network;The financial cost of late delivery;C · Lựa chọn nhận tại tủ giúp người nhận lập kế hoạch mới.`)
+const lex=splitRows(`报关费|bàoguānfèi|phí khai báo hải quan|有效|yǒuxiào|còn hiệu lực
+尺寸|chǐcùn|kích thước|体积|tǐjī|thể tích
+早到|zǎo dào|đến sớm|中转风险|zhōngzhuǎn fēngxiǎn|rủi ro chuyển tải
+舱位|cāngwèi|chỗ trên tàu|船期|chuánqī|lịch tàu
+地址|dìzhǐ|địa chỉ|签发|qiānfā|phát hành chứng từ
+天气|tiānqì|thời tiết|延误|yánwù|sự chậm trễ
+价格|jiàgé|giá cả|服务范围|fúwù fànwéi|phạm vi dịch vụ`)
+const models=splitRows(`Although + clause|Nêu nhượng bộ. Không dùng thêm but trong cùng cấu trúc.|Although price matters, I would pay more for a carrier that can meet a strict deadline. A late delivery could cost a factory more in lost production than it saves on freight.
+If + present, may + verb|Nêu một kết quả có thể xảy ra khi điều kiện được đáp ứng.|If households pay for every bag of rubbish, they may choose products with less packaging. However, families with limited shopping options may struggle to change their habits.
+whereas + clause|Đối chiếu hai nhóm có ưu tiên khác nhau.|Daily commuters may value speed, whereas occasional passengers may care more about the fare. A cheaper service could therefore attract people who rarely travel by train.
+By + V-ing|Nêu cách đạt được kết quả. Chủ thể của hành động phải rõ.|By allowing customers to book at any hour, online services give shift workers greater flexibility. A telephone option should remain available for people without internet access.
+Passive · should be + past participle|Nhấn mạnh hành động cần làm khi đối tượng được xử lý là trọng tâm.|Unusual discrepancies should be reviewed by a trained employee. A system might accept a valid address without noticing that it belongs to the wrong customer.
+unless + present|Nêu ngoại lệ cho một quy tắc, tương đương if not.|A carrier should compensate passengers unless it can show that the disruption was beyond its control. Even then, it should provide timely information.
+Relative clause · who|Dùng mệnh đề quan hệ để xác định nhóm người muốn nói đến.|Customers who receive consistent support are more likely to place repeat orders. This can reduce the amount a small business spends on advertising.`)
+const lab=el('lab'),parts=Array.from(el('home').children),levels=['Ôn HSK 3','HSK 4','HSK 5'],btns=Array.from(el('tabs').children)
+let tab=0,level=s.level??1,reading=0,task=2,tick
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+s.cards??=[]
+function noteBtn(entry,label='＋ Lưu vào sổ'){return '<button data-entry="'+esc(JSON.stringify(entry))+'">'+label+'</button>'}
+lab.addEventListener('click',e=>{
+ let b=e.target.closest('button[data-entry]');if(!b)return
+ let v=JSON.parse(b.dataset.entry)
+ if(!s.cards.some(c=>c[0]===v[0]&&c[1]===v[1])){s.cards.unshift(v);save()}
+ b.textContent='✓ Đã lưu'
+})
+function progressButton(k){return '<button class="finish end" id="'+k+'" onclick="toggle(\''+k+'\')"></button>'}
+function setTab(n){tab=n;render()}
+btns.forEach((b,n)=>b.onclick=()=>setTab(n))
+function render(){
+ clearInterval(tick);if(window.speechSynthesis)speechSynthesis.cancel()
+ for(let node of parts)el('home').append(node)
+ btns.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===tab)))
+ let e=english[i],a=lessons[i]
+ el('legacy').hidden=tab!==5
+ lab.innerHTML=''
+ if(tab===0){
+ lab.innerHTML='<small>LỘ TRÌNH HSK 3.0 · '+a[0]+'</small><nav>'+levels.map((v,n)=>'<button class="'+(level===n?'selected':'')+'" onclick="s.level=level='+n+';save();render()">'+v+'</button>').join('')+'</nav>'
+ if(level===0){
+ lab.append(parts[0]);el('cnSave').onclick=()=>{let n=card*3+1;let v=['Trung · Từ và câu',a[n],a[n+1],a[n+2],''];if(!s.cards.some(c=>c[1]===v[1]))s.cards.unshift(v);save();el('cnSave').textContent='✓ Đã lưu'}
+ }else{
+ let [q,qp,qv,r,rp,rv,g,why]=chinese[i].slice((level-1)*8),key='reply'+i+level
+ let [termCN,pinCN,defCN]=lex[i].slice((level-1)*3)
+ let gap=g.split('…')[0],words=[gap,...chinese.filter((_,j)=>j!==i).map(row=>row[(level-1)*8+6].split('…')[0]).slice(0,2)]
+ words.splice((i+level)%3,0,words.shift())
+ lab.innerHTML+=`<h2>${levels[level]} · ${a[0]}</h2><small>${level===1?'Làm rõ yêu cầu và phản hồi ngắn':'Xử lý phản đối và giải thích phương án'} · Có từ chuyên ngành ngoài cấp độ.</small>
+ <div class=rose><b>Khách hàng</b><p class=zh id=client lang=zh>${q}</p><button onclick="say('client','zh-CN')">▷ Nghe khách nói</button>
+ <details><summary>Pinyin và nghĩa</summary>${qp}<p>${qv}</p>${noteBtn(['Trung · Từ và câu',q,qp,qv,''])}</details></div>
+ <label>Đến lượt bà · Trả lời bằng tiếng Trung trước khi xem gợi ý<textarea id=reply placeholder="Gõ câu trả lời hoặc thử nói thành tiếng…"></textarea></label>
+ <div class=mint><b>Chọn từ để hoàn thành lời đáp</b><p class=zh>${r.replace(gap,'＿＿')}</p><nav>${words.map(w=>'<button data-gap="'+w+'">'+w+'</button>').join('')}</nav><output id=gapOut></output>
+ <details id=solution><summary>Xem lời đáp mẫu</summary><p class=zh lang=zh id=agent>${r}</p><p>${rp}</p><p>${rv}</p><button onclick="say('agent','zh-CN')">▷ Nghe lời đáp</button> ${noteBtn(['Trung · Từ và câu',r,rp,rv,q])}<p><b>${g}</b> · ${why}</p>${noteBtn(['Ngữ pháp Trung',g,rp,why,r+' — '+rv],'＋ Lưu ngữ pháp')}</details></div>
+ <details><summary>Từ khóa · ${termCN}</summary><p>${pinCN} · ${defCN}</p>${noteBtn(['Trung · Từ và câu',termCN,pinCN,defCN,(q.includes(termCN)?q+' — '+qv:r+' — '+rv)])}</details><p>Thử lại không nhìn mẫu. Đổi một chi tiết của lô hàng rồi trả lời khách bằng cấu trúc vừa học.</p>${progressButton('zh'+level)}`
+ el('reply').value=s[key]||'';el('reply').oninput=()=>{s[key]=el('reply').value;save()}
+ lab.querySelectorAll('[data-gap]').forEach(b=>b.onclick=()=>{let ok=b.dataset.gap===gap;el('gapOut').textContent=ok?'✓ Đúng. '+why:'Thử lại. '+why;el('solution').open=ok})
+ }
+ }else if(tab===5)notebook()
+ else{
+ lab.innerHTML='<small>IELTS ACADEMIC · 6.5 &nbsp; / &nbsp; '+a[0]+'</small>'
+ if(tab===1){
+ lab.innerHTML+=`<div class=mint><b>Gọi khách quốc tế · Đóng vai forwarder</b><p id=callQ>${e[10]}</p><button onclick="say('callQ','en-GB')">▷ Nghe khách hỏi</button><details><summary>Phản hồi tham khảo</summary><p id=callA>${e[11]}</p><button onclick="say('callA','en-GB')">▷ Nghe phản hồi</button></details></div>`
+ lab.append(parts[1]);parts[1].querySelector('h2').textContent='Speaking · Luyện thi'
+ let extra=document.createElement('div');extra.innerHTML=`<b>Thử thêm hai phần</b><p>${[2,5].includes(i)?'Part 1 · How do you usually plan your day?':'Part 2 · Describe a time you had to compare two options related to '+['shopping','packaging','travel','booking','paperwork','waiting','customer service'][i]+'. Say what the options were, which you chose and why.'}</p><p>${[1,4,6].includes(i)?'Part 1 · Do you enjoy helping other people?':'Part 3 · '+['How do prices influence what people buy?','Why does packaging matter?','How could transport be improved in cities?','Why are some services harder to book online?','Why do errors occur?','Who should take responsibility for delays?','How can businesses gain trust?'][i]+' Explain your view.'}</p><nav><button onclick="timer(60)">Chuẩn bị 1 phút</button><button onclick="timer(120)">Nói 2 phút</button><output id=clock></output></nav>${noteBtn(['Anh · Từ và cụm',a[8].split(' · ')[0],'',a[8].split(' · ')[1],a[9]])}`;lab.append(extra)
+ }else if(tab===2){
+ lab.innerHTML+=`<h2>Listening · Note completion</h2><p>Nghe thông báo một lần và điền ONE WORD AND/OR A NUMBER. Chú ý các thông tin được đính chính.</p><nav><button onclick="say('transcript','en-GB')">▷ Nghe bản tin</button><button onclick="speechSynthesis.cancel()">Dừng</button></nav><small>Giọng tổng hợp của thiết bị · Bài luyện ngắn</small><div id=quiz></div><details><summary>Transcript</summary><p id=transcript>${e[0]}</p></details>${progressButton('listen')}`
+ quiz(e.slice(1,4).map(z=>{let [q,...answers]=z.split(';');return [q,answers,'Đối chiếu transcript bên dưới.']}),'listen'+i)
+ }else if(tab===3)readLab()
+ else writing()
+ if(tab!==3)lab.insertAdjacentHTML('beforeend',`<div class=mint><b id=term>${e[4]}</b> · ${e[5]}<p id=example>${e[6]}</p><button onclick="say('example','en-GB')">▷ Nghe ví dụ</button> ${noteBtn(['Anh · Từ và cụm',e[4],'',e[5],e[6]])}<details><summary>Ngữ pháp · ${models[i][0]}</summary><p>${models[i][1]}</p><p>${models[i][2]}</p>${noteBtn(['Ngữ pháp Anh',models[i][0],'',models[i][1],models[i][2]],'＋ Lưu ngữ pháp')}</details></div>`)
+ }
+ update()
+}
+function timer(n){clearInterval(tick);let until=Date.now()+n*1000;let draw=()=>{let r=Math.max(0,Math.ceil((until-Date.now())/1000));el('clock').textContent=r?Math.floor(r/60)+':'+String(r%60).padStart(2,'0'):'Hết giờ';if(!r)clearInterval(tick)};draw();tick=setInterval(draw,250)}
+function quiz(items,key){
+ let box=el('quiz')
+ box.innerHTML=items.map(([q,v,why,opts],j)=>'<label>'+(j+1)+'. '+q+(opts?'<select id="ans'+j+'"><option value="">Chọn đáp án</option>'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select>':'<input autocomplete="off" id="ans'+j+'">')+'<output id="why'+j+'"></output></label>').join('')+'<button class=finish id=score>Chấm bài</button> <button id=resetQuiz>Làm lại</button><output class=result aria-live=polite id=total></output>'
+ s[key]??={}
+ items.forEach((_,j)=>{let b=el('ans'+j);b.value=s[key][j]||'';b.oninput=()=>{s[key][j]=b.value;save();el('why'+j).textContent='';el('total').textContent=''}})
+ el('resetQuiz').onclick=()=>{s[key]={};save();quiz(items,key)}
+ el('score').onclick=()=>{let points=0;items.forEach(([q,v,why],j)=>{let ok=v.some(x=>x.toLowerCase()===el('ans'+j).value.trim().toLowerCase());points+=+ok;let out=el('why'+j);out.className=ok?'right':'wrong';out.textContent=(ok?'✓ ':'✗ '+v[0]+' · ')+why});el('total').textContent=points+'/'+items.length+' câu đúng'}
+}
+function readLab(){
+ let t=texts[reading],vocab=[['allocated','được phân bổ cho một mục đích cụ thể','Each truck was allocated a time slot.'],['durable','bền, dùng được lâu','Durable boxes can survive repeated use.'],['threshold','ngưỡng mà khi vượt qua sẽ có thay đổi','Send an alert when delays exceed the agreed threshold.']][reading]
+ lab.innerHTML+=`<h2>Academic Reading</h2><select id=book aria-label="Chọn bài đọc">${texts.map((x,j)=>'<option value="'+j+'">'+(j+1)+'. '+x[0]+'</option>').join('')}</select><small>Bài đọc ngắn tự soạn · 7 câu · Tình huống giả định</small><nav><button onclick="timer(600)">Bắt đầu 10 phút</button><output id=clock></output></nav><div class=passage><h3>${t[0]}</h3>${t.slice(1,5).map((x,j)=>'<p><b>'+('ABCD'[j])+'</b> &nbsp; '+x+'</p>').join('')}</div><details><summary>Từ vựng trong bài</summary><b>${vocab[0]}</b> · ${vocab[1]}<p>${vocab[2]}</p>${noteBtn(['Anh · Từ và cụm',vocab[0],'',vocab[1],vocab[2]])}</details><p>1–3 · True / False / Not Given<br>4 · Matching information<br>5–6 · ONE WORD ONLY from the passage<br>7 · Matching headings</p><div id=quiz></div>${progressButton('read'+reading)}`
+ el('book').value=reading;el('book').onchange=()=>{reading=+el('book').value;render()}
+ quiz(t.slice(5).map((x,j)=>{let p=x.split(';'),opts=j<3?['True','False','Not Given']:j===3?['A','B','C','D']:j===6?[p[2],p[3],p[1]]:null;return [p[0],[p[1]],p.at(-1),opts]}),'read'+reading)
+}
+function writing(){
+ let e=english[i],one=task===1,min=one?150:250,key='essay'+i+task
+ let [metric,x,y,u,v]=[
+ ['Average delivery fee (USD)','Express','Economy',[24,28,32],[16,15,14]],
+ ['Packaging waste (tonnes)','Paper','Plastic',[70,64,58],[55,42,29]],
+ ['Average transit time (days)','Sea','Rail',[26,24,21],[18,16,15]],
+ ['Bookings (%)','Online','By phone',[35,60,78],[65,40,22]],
+ ['Document errors per 1,000 orders','Manual','Automated',[30,24,19],[14,9,6]],
+ ['Delayed departures (%)','Port A','Port B',[10,18,12],[24,20,14]],
+ ['Repeat customers (%)','Firm A','Firm B',[40,48,65],[62,61,57]]
+ ][i]
+ let topic=one?'The table shows '+metric+' for two categories in three years. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.':e[7]
+ lab.innerHTML+=`<h2>Writing · Task ${task}</h2><nav><button onclick="task=1;render()" class="${one?'selected':''}">Task 1 · Table</button><button onclick="task=2;render()" class="${one?'':'selected'}">Task 2 · Essay</button></nav><div class=mint><p>${topic}</p>${one?'<b>'+metric+'</b><table><tr><th>Year</th><th>'+x+'</th><th>'+y+'</th></tr>'+[2015,2020,2025].map((yr,j)=>'<tr><td>'+yr+'</td><td>'+u[j]+'</td><td>'+v[j]+'</td></tr>').join('')+'</table>':''}<small>Write at least ${min} words.</small></div><nav><button onclick="timer(${one?1200:2400})">Bắt đầu ${one?20:40} phút</button><output id=clock></output><b id=wc></b></nav><textarea id=essay lang=en spellcheck=true placeholder="Write your response here…"></textarea><small>Tự lưu theo chủ đề và Task trên máy này. Chấm sơ bộ theo 8 dấu hiệu, không quy đổi sang band IELTS. Công cụ chưa đánh giá được đầy đủ lập luận hay phát hiện mọi lỗi ngữ pháp.</small><button class=finish id=grade>Chấm và gợi ý sửa</button><output aria-live=polite id=feedback></output><details><summary>Gợi ý triển khai</summary>${one?'Viết lại đề, nêu xu hướng nổi bật rồi so sánh hai nhóm theo mốc năm. Không tự suy đoán nguyên nhân.':e[9]}</details>${progressButton('write'+task)}`
+ let b=el('essay');b.value=s[key]||''
+ let words=()=>b.value.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*|\d+(?:[.,]\d+)?/g)||[]
+ let count=()=>{el('wc').textContent=words().length+' / '+min+' từ';el('feedback').textContent=''}
+ b.oninput=()=>{s[key]=b.value;save();count()};count()
+ el('grade').onclick=()=>{
+ let w=words(),txt=b.value.trim(),low=txt.toLowerCase(),out=el('feedback')
+ if(w.length<10){out.textContent='Hãy viết ít nhất một câu đầy đủ trước khi chấm.';return}
+ let sentences=txt.split(/[.!?]+(?:\s+|$)/).filter(z=>z.trim()),paras=txt.split(/\n+/).filter(z=>z.trim()),hits=one?[...new Set([...u,...v])].filter(z=>w.includes(String(z))):e[8].split(',').filter(z=>low.includes(z))
+ let common=Object.entries({'informations':'information','advices':'advice','equipments':'equipment','people is':'people are','there is many':'there are many','more better':'better','in my opinion i think':'In my opinion, …','discuss about':'discuss','depend of':'depend on','an important roles':'an important role','it have':'it has'}).filter(([z])=>low.includes(z))
+ let rep={},repeat=txt.match(/\b([a-z]+)\s+\1\b/i)
+ w.map(z=>z.toLowerCase()).filter(z=>z.length>5).forEach(z=>rep[z]=(rep[z]||0)+1)
+ let top=Object.entries(rep).sort((a,b)=>b[1]-a[1])[0]||['',0]
+ let checks=[
+ [one?'Task Achievement':'Task Response',w.length>=min,'Độ dài '+w.length+' từ. '+(w.length<min?'Cần thêm ít nhất '+(min-w.length)+' từ.':'Đã đạt độ dài tối thiểu.')],
+ ['',hits.length>=2,one?'Đã tìm thấy '+hits.length+' giá trị từ bảng. Kiểm tra lại đơn vị và năm.':'Từ khóa đề đã dùng '+(hits.join(', ')||'chưa có')+'. '+e[9]],
+ ['Coherence and Cohesion',paras.length>=3,paras.length+' đoạn. Tách ý chính của từng đoạn và giải thích mối liên hệ.'],
+ ['',/\b(however|whereas|while|therefore|although|in contrast|by contrast|as a result|for example|in comparison|consequently|because)\b/i.test(txt),'Nối ý theo quan hệ so sánh, ví dụ hoặc nguyên nhân.'],
+ ['Lexical Resource',!repeat,repeat?'Kiểm tra từ lặp “'+repeat[0]+'”.':'Không thấy hai từ giống nhau đứng liền nhau.'],
+ ['',top[1]<=Math.max(4,w.length/30),top[0]?'“'+top[0]+'” xuất hiện '+top[1]+' lần. Giữ thuật ngữ khi cần độ chính xác.':'Kiểm tra từ vựng theo chủ đề.'],
+ ['Grammatical Range and Accuracy',/\b(although|while|whereas|which|unless|because|if|who|when)\b/i.test(txt),'Kiểm tra mệnh đề phụ với while, which hoặc because.'],
+ ['',!common.length&&/[.!?]$/.test(txt)&&sentences.length>=3,common.length?common.map(z=>z.join(' → ')).join('\n'):'Kiểm tra dấu kết câu và ranh giới giữa các câu. Có '+sentences.length+' câu.']
+ ]
+ let long=sentences.find(z=>z.split(/\s+/).length>35)
+ let short=w.length<min*0.6
+ out.textContent=(short?'Bản nháp quá ngắn để tính điểm. Dưới đây là nhận xét cho phần đã viết.':'Đạt '+checks.filter(z=>z[1]).length+'/8 dấu hiệu luyện tập')+'\n'+checks.map(([name,yes,msg])=>(name?'\n'+name+'\n':'')+(yes?'✓ ':'○ ')+msg).join('\n')+(long?'\n\nThử tách câu dài này thành hai ý\n“'+long.trim()+'”':'')+'\n\nLần sửa tiếp theo\n'+(one?'Kiểm tra overview và ít nhất một so sánh có số liệu.':e[9])+'\n\nVí dụ để đối chiếu\n'+(one?x+' changed from '+u[0]+' in 2015 to '+u[2]+' in 2025, while the figure for '+y+' went from '+v[0]+' to '+v[2]+'.':models[i][2])
+ }
+}
+function notebook(){
+ lab.innerHTML=`<h2>📒 Sổ tay của mình</h2><small>Lưu riêng trên trình duyệt này. Có thể thêm từ khi đang học bằng nút ＋ Lưu vào sổ.</small><form id=addCard><select id=kind aria-label="Phân loại"><option>Trung · Từ và câu</option><option>Ngữ pháp Trung</option><option>Anh · Từ và cụm</option><option>Ngữ pháp Anh</option></select><input id=word required placeholder="Từ, cụm từ hoặc cấu trúc"><input id=pron placeholder="Pinyin hoặc phát âm"><input id=meaning required placeholder="Nghĩa hoặc cách dùng"><textarea id=ex placeholder="Câu ví dụ, tình huống áp dụng…"></textarea><button class=finish>Lưu thẻ</button></form><input id=findCard type=search placeholder="Tìm từ, nghĩa, loại thẻ…"><output id=cards></output>`
+ function list(){
+ el('cards').innerHTML=s.cards.map((c,j)=>c.join(' ').toLowerCase().includes(el('findCard').value.toLowerCase().trim())?'<div class="note '+(j%2?'mint':'rose')+'"><small>'+esc(c[0])+'</small><h3>'+esc(c[1])+'</h3>'+esc(c[2])+'<details><summary>Xem nghĩa và ví dụ</summary>'+esc(c[3])+'<p>'+esc(c[4])+'</p></details><button data-edit="'+j+'">Sửa</button> <button data-del="'+j+'">Xóa</button></div>':'').join('')||'Chưa có thẻ phù hợp.'
+ }
+ let editing=null,fields=['kind','word','pron','meaning','ex']
+ el('addCard').onsubmit=e=>{e.preventDefault();let c=fields.map(k=>el(k).value.trim());if(!c[1]||!c[3])return;if(editing)s.cards[s.cards.indexOf(editing)]=c;else s.cards.unshift(c);editing=null;save();el('addCard').reset();el('findCard').value='';list()}
+ el('cards').onclick=e=>{let {edit,del}=e.target.dataset;if(edit!==undefined){editing=s.cards[edit];fields.forEach((k,j)=>el(k).value=editing[j]);el('word').focus()}if(del!==undefined&&confirm('Xóa thẻ này khỏi sổ tay?')){if(s.cards[del]===editing){editing=null;el('addCard').reset()}s.cards.splice(+del,1);save();list()}}
+ el('findCard').oninput=list;list()
+}
+
 choose(today);save();historyList()
 setInterval(()=>{if(new Date().toDateString()!==now.toDateString())location.reload()},30000)
 
@@ -70,7 +230,7 @@ function snapshot(){
  let rows={}
  for(let t in s)if(/^\d{1,6}$/.test(t)){
  let r=s[t],out={}
- for(let k in r)if(/^[0-6](cn|en)$/.test(k))out[k]=[!!r[k],r['v'+k]||0]
+ for(let k in r)if(/^[0-6](cn|en|zh[12]|listen|read[0-2]|write[12])$/.test(k))out[k]=[!!r[k],r['v'+k]||0]
  if(Object.keys(out).length)rows[t]=out
  }
  return {start:s.start,rows}
@@ -83,7 +243,7 @@ function merge(p,persist=true){
  if(!/^\d{1,6}$/.test(t))continue
  let r=s[t]??={}
  for(let [k,v] of Object.entries(row)){
- if(!/^[0-6](cn|en)$/.test(k)||!Array.isArray(v)||typeof v[0]!=='boolean'||!Number.isSafeInteger(v[1])||v[1]<0)continue
+ if(!/^[0-6](cn|en|zh[12]|listen|read[0-2]|write[12])$/.test(k)||!Array.isArray(v)||typeof v[0]!=='boolean'||!Number.isSafeInteger(v[1])||v[1]<0)continue
  let prev=r['v'+k]||0
  if(!(k in r)||v[1]>prev||(prev===v[1]&&v[0])){r[k]=v[0];r['v'+k]=v[1]}
  }
@@ -202,7 +362,7 @@ window.addEventListener('storage',e=>{
  let rows={}
  for(let t of Object.keys(other).filter(t=>/^\d+$/.test(t))){
  rows[t]={}
- for(let k of Object.keys(other[t]).filter(k=>/^[0-6](cn|en)$/.test(k)))rows[t][k]=[other[t][k],other[t]['v'+k]||0]
+ for(let k of Object.keys(other[t]).filter(k=>/^[0-6](cn|en|zh[12]|listen|read[0-2]|write[12])$/.test(k)))rows[t][k]=[other[t][k],other[t]['v'+k]||0]
  }
  if(other.notes!==undefined){s.notes=other.notes;el('notes').value=other.notes}
  for(let t in rows)for(let k of Object.keys(other[t]).filter(k=>/^[0-6]draft$/.test(k)))(s[t]??={})[k]=other[t][k]
