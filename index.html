@@ -1,0 +1,62 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay • Góc học mỗi ngày</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1020px;padding:4%;background:#f7f6ef;color:#153e39;font:16px/1.55 "Segoe UI",sans-serif}header,nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}strong{font-size:25px}section{background:#11473f;color:white;padding:28px;border-radius:24px;margin:22px 0;overflow:hidden}svg{float:right;width:34%;max-width:250px}h1{margin:6px 0;font-size:clamp(24px,4vw,38px)}small{font-weight:bold;letter-spacing:1px;color:#c3eba4}main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}article,details.book{background:white;padding:22px;border:1px solid #dfE6dc;border-radius:20px;min-width:0}article{display:flex;flex-direction:column;gap:16px}h2,p{margin:0}div{padding:18px;border-radius:14px;background:#ffedd9;flex:1}article+article div{background:#e6eeff}h3{font:600 28px/1.5 "Microsoft YaHei",sans-serif;margin:14px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0}button,select,textarea{font:inherit;color:inherit;padding:10px 14px;background:white;border-radius:12px;border:1px solid #d7dfdb;max-width:100%}button,select{cursor:pointer}button:hover{outline:2px solid #8cc5ab}button.finish{background:#12584d;color:white;font-weight:600}textarea{width:100%;min-height:105px;resize:vertical}footer{font-size:14px;margin:18px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}progress{accent-color:#bee990;width:50%;display:block;margin-top:14px}@media(max-width:730px){main{grid-template-columns:1fr}svg{display:none}}
+
+body{background:linear-gradient(125deg,#fff5f7,#f4efff 55%,#ecf9f7);min-height:100vh;color:#493d60}section{background:#eadfff;color:#493564;border:2px solid white;box-shadow:0 6px 20px #5946770c}small{color:#75569e}progress{accent-color:#9470c9}article,details.book{border:2px solid white;box-shadow:0 7px 24px #5847750d}div{background:#ffe9ee}article+article div{background:#e4f6ef}button.finish{background:#7857a7}button:hover{outline-color:#d3b5ef}aside{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}aside b{padding:8px 14px;background:#fff;border-radius:16px;font-size:14px}#week{display:flex;gap:5px;margin:10px 0}#week span{flex:1;text-align:center;border-radius:12px;background:#ffffffaa;padding:7px 0;font-size:13px}#week .yes{background:#bcf1da}#week span:last-child{outline:2px solid #b699e0}#quiz{font-weight:600}#prompt{font-size:14px;color:#78426b}button{transition:background .2s}button.finish:hover{background:#684392}
+</style>
+<header><strong>⚓ Relay</strong><span id=date></span></header><p id=warn></p>
+<section><svg viewBox="0 0 250 160" aria-hidden="true"><g fill="#fff"><ellipse cx="132" cy="136" rx="100" ry="14"/><path d="M22 45q-4-17 13-17q15-31 32 0q22 0 17 17Z"/></g><g stroke="#684f77" stroke-width="4" stroke-linejoin="round"><path fill="#fff9ee" d="M86 102V53L82 17L116 37Q134 31 151 37L182 16L180 58V102Z"/><path fill="#ffb4c5" d="M21 92H231L201 132H56Z"/><path d="M111 59v5m43-5v5m-30 6q8 11 16 0" stroke-linecap="round" fill="none"/><g fill="#fff3bf"><circle cx="82" cy="111" r="8"/><circle cx="127" cy="111" r="8"/><circle cx="172" cy="111" r="8"/></g><path d="M37 137q22 16 44 0q22 16 44 0q22 16 44 0q22 16 44 0" fill="none" stroke="#65babe"/></g><path stroke="#ffafbe" stroke-width="7" stroke-linecap="round" d="M99 73h7m53 0h7"/></svg><small>HÔM NAY · <span id=count></span></small><h1 id=topic></h1><span id=statusText></span><progress id=bar max=2></progress></section>
+<aside><b id=xp></b><b id=streak></b><b id=best></b></aside><p id=rule>+10 XP mỗi phần mỗi ngày · Hoàn thành cả hai phần của bài hôm nay để giữ streak.</p><address id=week style="font-style:normal"></address><nav><button onclick="choose(today)">Bài hôm nay</button><select id=menu aria-label="Chọn chủ đề" onchange="choose(+this.value)"></select></nav>
+<main><article><h2>🌸 Ôn HSK 3</h2><p id=prompt></p><p>Đọc to và thử dịch. Thẻ có thêm từ chuyên ngành forwarding.</p><div><b id=number></b><h3 id=han lang=zh></h3><button onclick="say('han','zh-CN')">▷ Nghe câu</button><details id=answer style="margin-top:18px"><summary>Pinyin và nghĩa</summary><p id=pin></p><p id=vi></p></details></div><button id=next onclick="card=1-card;show()"></button><button class=finish id=cn onclick="toggle('cn')"></button></article>
+<article><h2>🌿 IELTS · Mục tiêu 6.5</h2><b id=part></b><div><b id=q></b><p id=phrase style="margin:12px 0"></p><button onclick="say('q','en-GB')">▷ Nghe đề</button><details id=hint style="margin-top:14px"><summary>Gợi ý trả lời</summary><p id=sample></p></details></div><p id=guide></p><textarea id=draft placeholder="Ghi ý chính bằng tiếng Anh…" oninput="d[i+'draft']=this.value;save()"></textarea><details id=check><summary>Tự kiểm tra sau khi nói</summary><p>□ Mình đã giải thích lý do và đưa ví dụ chưa?<br>□ Có dùng cụm từ đúng ngữ cảnh không?<br>□ Có kết hợp câu đơn và câu phức không?<br>□ Khi nói lại, mình có ngắt câu rõ và bớt ngập ngừng không?</p></details><button class=finish id=en onclick="toggle('en')"></button></article></main>
+<details class=book><summary>Sổ tay cá nhân và bài viết đã lưu</summary><textarea id=notes placeholder="Ghi từ mới và ví dụ của bạn…" oninput="s.notes=this.value;save()"></textarea><pre id=historyText></pre></details><footer>Tự lưu trong trình duyệt trên máy này. Giữ nguyên vị trí tệp để học tiếp.</footer>
+<script>
+const lessons=`Hỏi cước biển|请问，海运费是多少？|Qǐngwèn, hǎiyùnfèi shì duōshao?|Cho hỏi cước biển là bao nhiêu?|请告诉我起运港和目的港。|Qǐng gàosu wǒ qǐyùngǎng hé mùdìgǎng.|Vui lòng cho tôi biết cảng đi và cảng đích.|Do you usually compare prices before buying something?|shop around · so sánh giá ở nhiều nơi|I usually shop around for electronics. Last month I saved nearly a third on a headset by checking two other stores.
+Thông tin hàng hóa|这批货有多重？|Zhè pī huò yǒu duō zhòng?|Lô hàng này nặng bao nhiêu?|一共有多少箱？|Yígòng yǒu duōshao xiāng?|Tổng cộng có bao nhiêu thùng?|Why is accurate information important in international trade?|avoid unnecessary delays · tránh chậm trễ không cần thiết|Accurate details help companies avoid unnecessary delays. For instance, if a shipper gives the wrong weight, a forwarder may need to book a different truck.
+Lịch tàu|船什么时候开？|Chuán shénme shíhou kāi?|Khi nào tàu chạy?|从上海到海防要几天？|Cóng Shànghǎi dào Hǎifáng yào jǐ tiān?|Từ Thượng Hải đến Hải Phòng mất mấy ngày?|Describe a journey you planned. Say where you went, how you prepared and what you would change.|allow extra time · dự trù thêm thời gian|I booked a train to a coastal town last spring. I checked the timetable but forgot to allow extra time for traffic on the way to the station.
+Đặt chỗ với hãng tàu|下周还有舱位吗？|Xià zhōu hái yǒu cāngwèi ma?|Tuần sau còn chỗ trên tàu không?|请帮我订舱。|Qǐng bāng wǒ dìngcāng.|Vui lòng giúp tôi đặt chỗ trên tàu.|Do you prefer booking things in advance?|peace of mind · sự an tâm|I usually book early because it gives me peace of mind. For short trips, though, I like to leave my plans open.
+Kiểm tra vận đơn|请检查提单草稿。|Qǐng jiǎnchá tídān cǎogǎo.|Vui lòng kiểm tra bản nháp vận đơn.|收货人的地址对吗？|Shōuhuòrén de dìzhǐ duì ma?|Địa chỉ người nhận hàng đúng chưa?|Should companies rely entirely on technology to check documents?|spot an error · phát hiện lỗi|Software can spot an error in a date almost instantly. However, a person may still need to confirm which of two valid addresses a customer intended to use.
+Tàu bị trễ|很抱歉，船晚了两天。|Hěn bàoqiàn, chuán wǎn le liǎng tiān.|Rất tiếc, tàu trễ hai ngày.|有新消息我就通知您。|Yǒu xīn xiāoxi wǒ jiù tōngzhī nín.|Có tin mới tôi sẽ báo ngay cho anh chị.|Describe a time you had to wait. Explain what happened, how you felt and what you did.|make the most of · tận dụng tối đa|My train was delayed by an hour. I felt annoyed at first but made the most of the time by rehearsing a presentation.
+Theo dõi báo giá|您收到报价了吗？|Nín shōudào bàojià le ma?|Anh chị nhận được báo giá chưa?|这个价格到周五有效。|Zhège jiàgé dào zhōuwǔ yǒuxiào.|Mức giá này có hiệu lực đến thứ Sáu.|What makes customers return to the same company?|build trust · xây dựng lòng tin|Reliable service helps build trust. For example, a company that warns customers about delays gives them time to adjust their plans.`.split('\n').map(x=>x.split('|'))
+const el=id=>document.getElementById(id),now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)
+let s={},i,card
+try{s=JSON.parse(localStorage.relay1)||{}}catch{}
+s.start??=day
+const today=((day-s.start)%7+7)%7,d=s[day]??={}
+function save(){try{localStorage.relay1=JSON.stringify(s)}catch{el('warn').textContent='Trình duyệt đang chặn lưu dữ liệu.'}}
+function say(id,lang){if(!window.speechSynthesis)return alert('Trình duyệt chưa hỗ trợ đọc câu.');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(el(id).textContent);u.lang=lang;u.rate=.85;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))alert('Kiểm tra giọng đọc '+lang+' trên máy.')};speechSynthesis.speak(u)}
+function toggle(k){d[i+k]=!d[i+k];save();update()}
+function stats(){
+let xp=0,run=0,best=0,last=-1,won=new Set()
+for(const t of Object.keys(s).filter(k=>/^\d+$/.test(k)).map(Number).sort((a,b)=>a-b)){
+let r=s[t],m=((t-s.start)%7+7)%7
+xp+=10*Object.keys(r).filter(k=>/^[0-6](cn|en)$/.test(k)&&r[k]).length
+if(r[m+'cn']&&r[m+'en']){won.add(t);run=last===t-1?run+1:1;last=t;best=Math.max(best,run)}
+}
+el('xp').textContent='⭐ '+xp+' XP'
+el('streak').textContent='🔥 Streak '+(last>=day-1?run:0)+' ngày'
+el('best').textContent='🏆 Kỷ lục '+best+' ngày'
+el('week').innerHTML=Array.from({length:7},(_,k)=>{let t=day-6+k;return '<span class="'+(won.has(t)?'yes':'')+'">'+new Date(t*86400000).toLocaleDateString('vi-VN',{day:'numeric',month:'numeric',timeZone:'UTC'})+'<br>'+(won.has(t)?'💚':'♡')+'</span>'}).join('')
+}
+function update(){stats();let n=Number(!!d[today+'cn'])+Number(!!d[today+'en'])
+el('bar').value=n;el('statusText').textContent=n+'/2 phần hoàn thành'+(n===2?' · Hẹn bạn ngày mai!':'')
+for(let k of ['cn','en'])el(k).textContent=d[i+k]?'✓ Đã học · Hoàn tác':'Đánh dấu đã học'}
+function choose(m){
+el('prompt').textContent=['Ôn 多少 · Hỏi giá cước tuyến Cát Lái – Singapore.','Ôn 多重 và 一共 · Hỏi trọng lượng và số kiện.','Ôn 从…到… · Thử đổi cảng đi và cảng đến.','Ôn 还有 và 帮 · Nhờ đại lý giữ chỗ tuần sau.','Ôn 对吗 · Xác nhận địa chỉ trên bản nháp B/L.','Ôn 就 · Hứa báo ngay khi có lịch tàu mới.','Ôn 收到 · Hỏi đại lý đã nhận báo giá chưa.'][m]
+el('part').textContent='Speaking · Part '+[1,3,2,1,3,2,3][m]
+el('check').open=false;i=m;card=0;el('menu').value=i;el('hint').open=false;el('draft').value=d[i+'draft']||'';show();update()}
+function show(){let a=lessons[i],j=1+3*card
+for(let [k,v] of Object.entries({number:'Thẻ '+(card+1)+'/2',han:a[j],pin:a[j+1],vi:a[j+2],q:a[7],phrase:a[8],sample:a[9],next:card?'← Thẻ trước':'Thẻ tiếp theo →',guide:'Thử nói '+([2,5].includes(i)?'1–2 phút':'30–45 giây')+' rồi ghi lại ý chính.'}))el(k).textContent=v
+el('answer').open=false}
+function historyList(){let rows=[]
+for(let t of Object.keys(s).filter(x=>/^\d+$/.test(x)).reverse())lessons.forEach((a,m)=>{let v=s[t][m+'draft'];if(v)rows.push(new Date(t*86400000).toLocaleDateString('vi-VN',{timeZone:'UTC'})+' · '+a[0]+'\n'+v)})
+el('historyText').textContent=rows.join('\n\n')}
+el('draft').addEventListener('input',historyList)
+el('notes').value=s.notes||''
+el('date').textContent=now.toLocaleDateString('vi-VN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})
+el('count').textContent='NGÀY '+(today+1)+'/7'
+el('topic').textContent=lessons[today][0]
+lessons.forEach((a,m)=>el('menu').add(new Option((m+1)+'. '+a[0],m)))
+choose(today);save();historyList()
+setInterval(()=>{if(new Date().toDateString()!==now.toDateString())location.reload()},30000)
+</script></html>
