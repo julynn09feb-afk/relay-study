@@ -7,9 +7,9 @@ body{background:linear-gradient(125deg,#fff5f7,#f4efff 55%,#ecf9f7);min-height:1
 <header><strong>⚓ Relay</strong><span id=date></span></header><p id=warn></p>
 <section><svg viewBox="0 0 250 160" aria-hidden="true"><g fill="#fff"><ellipse cx="132" cy="136" rx="100" ry="14"/><path d="M22 45q-4-17 13-17q15-31 32 0q22 0 17 17Z"/></g><g stroke="#684f77" stroke-width="4" stroke-linejoin="round"><path fill="#fff9ee" d="M86 102V53L82 17L116 37Q134 31 151 37L182 16L180 58V102Z"/><path fill="#ffb4c5" d="M21 92H231L201 132H56Z"/><path d="M111 59v5m43-5v5m-30 6q8 11 16 0" stroke-linecap="round" fill="none"/><g fill="#fff3bf"><circle cx="82" cy="111" r="8"/><circle cx="127" cy="111" r="8"/><circle cx="172" cy="111" r="8"/></g><path d="M37 137q22 16 44 0q22 16 44 0q22 16 44 0q22 16 44 0" fill="none" stroke="#65babe"/></g><path stroke="#ffafbe" stroke-width="7" stroke-linecap="round" d="M99 73h7m53 0h7"/></svg><small>HÔM NAY · <span id=count></span></small><h1 id=topic></h1><span id=statusText></span><progress id=bar max=2></progress></section>
 <aside><b id=xp></b><b id=streak></b><b id=best></b></aside><p id=rule>+10 XP mỗi phần mỗi ngày · Hoàn thành cả hai phần của bài hôm nay để giữ streak.</p><address id=week style="font-style:normal"></address><details class="book" id="pair"><summary>☁️ Tiến độ trên cloud · <span id="badge">Chỉ lưu trên máy</span></summary>
-<div id="authPanel"><p>Dùng email của tài khoản quản trị Supabase trên cả hai máy. Mỗi máy cần mở liên kết trong email bằng trình duyệt dùng để học. Sau khi xác nhận, Relay sẽ gộp tiến độ trên máy với tài khoản này. Sổ tay và bài viết vẫn lưu riêng.</p>
+<div id="authPanel"><p>Dùng email của tài khoản quản trị Supabase trên cả hai máy. Trên mỗi máy, mở thư bằng trình duyệt dùng để học rồi bấm xác nhận trên trang Relay. Sau khi xác nhận, Relay sẽ gộp tiến độ trên máy với tài khoản này. Sổ tay và bài viết vẫn lưu riêng.</p>
 <form id="mailForm"><input type=email required autocomplete=email id="email" placeholder="Email của bạn"><button>Gửi liên kết đăng nhập</button></form>
-<button id="approve" hidden>Xác nhận đồng bộ</button></div>
+<label id="verifyLabel" hidden>Nhập lại email đã nhận liên kết để xác nhận trên trình duyệt này.<input type="email" autocomplete="off" placeholder="Email nhận liên kết" id="verifyEmail"></label><button class="finish" id="approve" hidden>Xác nhận đồng bộ</button></div>
 <p hidden id="account"><span id="me"></span> <button id="retry">Đồng bộ ngay</button> <button id="logout">Đăng xuất</button></p>
 <p id="message" aria-live="polite"></p></details><style>#pair input{border:1px solid #ddd;border-radius:10px;padding:12px;font:inherit;width:100%;margin:8px 0}#pair div{background:#f7f2ff;margin-top:12px}#pair p{overflow-wrap:anywhere}</style><nav><button onclick="choose(today)">Bài hôm nay</button><select id=menu aria-label="Chọn chủ đề" onchange="choose(+this.value)"></select></nav>
 <main><article><h2>🌸 Ôn HSK 3</h2><p id=prompt></p><p>Đọc to và thử dịch. Thẻ có thêm từ chuyên ngành forwarding.</p><div><b id=number></b><h3 id=han lang=zh></h3><button onclick="say('han','zh-CN')">▷ Nghe câu</button><details id=answer style="margin-top:18px"><summary>Pinyin và nghĩa</summary><p id=pin></p><p id=vi></p></details></div><button id=next onclick="card=1-card;show()"></button><button class=finish id=cn onclick="toggle('cn')"></button></article>
@@ -114,7 +114,7 @@ el('mailForm').onsubmit=async e=>{
  try{
  await call('/auth/v1/otp',{email:el('email').value.trim(),create_user:true})
  localStorage.relayRequested=el('email').value.trim().toLowerCase()
- notice('Chờ email','Mở thư Supabase trên máy này, bấm Confirm your mail hoặc Log In. Kiểm tra thư rác nếu chưa thấy. Dịch vụ mặc định chỉ gửi tới email thuộc nhóm quản trị.')
+ notice('Chờ email','Bấm Confirm your mail hoặc Log In trong thư mới nhất. Trên trang Relay vừa mở, bấm nút Đồng bộ. Kiểm tra thư rác nếu chưa thấy. Dịch vụ mặc định chỉ gửi tới email thuộc nhóm quản trị.')
  }catch(e){notice('Chưa gửi được',e.status===429?'Đã tới giới hạn gửi email. Hãy thử lại sau.':'Kiểm tra mạng và email tài khoản Supabase.')}finally{b.disabled=false}
 }
 async function receive(){
@@ -122,6 +122,8 @@ async function receive(){
  if(!hash.has('access_token')&&!hash.has('error'))return
  history.replaceState(null,'',location.pathname)
  el('pair').open=true
+ el('pair').scrollIntoView?.({block:'center'})
+ if(hash.get('error'))return notice('Liên kết đã hết hạn hoặc đã dùng','Mở lại tab Relay vừa xác nhận. Nếu đã đóng tab đó, hãy yêu cầu thư mới và chỉ mở liên kết mới nhất một lần.')
  try{
  let token=hash.get('access_token'),refresh=hash.get('refresh_token')
  if(!token||!refresh)throw Error()
@@ -129,16 +131,21 @@ async function receive(){
  if(!res.ok)throw Error()
  let user=await res.json()
  if(s.cloudOwner&&s.cloudOwner!==user.id)return notice('Khác tài khoản','Hãy dùng email đã liên kết với tiến độ trên máy này.')
- if(!user.email||!user.email_confirmed_at||user.email.toLowerCase()!==localStorage.relayRequested)return notice('Cần xác nhận lại','Mở liên kết bằng trình duyệt đã yêu cầu đăng nhập trên thiết bị này. Nếu cần hãy yêu cầu thư mới.')
+ if(!user.email||!user.email_confirmed_at)throw Error()
+ const recheck=user.email.toLowerCase()!==localStorage.relayRequested
+ el('verifyLabel').hidden=!recheck
+ el('authPanel').hidden=false
+ el('pair').scrollIntoView?.({block:'center'})
  el('mailForm').hidden=true
- let b=el('approve');b.hidden=false;b.textContent='Đồng bộ với '+user.email
+ let b=el('approve');b.hidden=false;b.textContent=recheck?'Xác nhận và đồng bộ':'Đồng bộ với '+user.email
  notice('Xác nhận tài khoản','Bấm nút trên để gộp tiến độ vào tài khoản của bạn.')
  b.onclick=()=>{
+ if(recheck&&el('verifyEmail').value.trim().toLowerCase()!==user.email.toLowerCase())return notice('Email chưa khớp','Hãy nhập đúng địa chỉ nhận thư. Không xác nhận liên kết do người khác gửi.')
  s.cloudOwner=user.id;save()
  login({access_token:token,refresh_token:refresh,expires_at:Math.floor(Date.now()/1000)+Number(hash.get('expires_in')||3600),user:{id:user.id,email:user.email}})
  localStorage.removeItem('relayRequested');b.hidden=true;pushSync()
  }
- }catch{notice('Liên kết không hợp lệ','Hãy yêu cầu liên kết mới và mở bằng cùng trình duyệt.')}
+ }catch{notice('Liên kết không hợp lệ','Không xác minh được liên kết. Kiểm tra mạng và yêu cầu email mới nếu cần.')}
 }
 el('logout').onclick=async()=>{
  if(busy||!confirm('Đăng xuất khỏi cloud? Tiến độ vẫn còn trên máy này.'))return
