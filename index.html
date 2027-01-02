@@ -7,7 +7,7 @@ body{background:linear-gradient(125deg,#fff5f7,#f4efff 55%,#ecf9f7);min-height:1
 <header><strong>⚓ Relay</strong><span id=date></span></header><p id=warn></p>
 <section><svg viewBox="0 0 250 160" aria-hidden="true"><g fill="#fff"><ellipse cx="132" cy="136" rx="100" ry="14"/><path d="M22 45q-4-17 13-17q15-31 32 0q22 0 17 17Z"/></g><g stroke="#684f77" stroke-width="4" stroke-linejoin="round"><path fill="#fff9ee" d="M86 102V53L82 17L116 37Q134 31 151 37L182 16L180 58V102Z"/><path fill="#ffb4c5" d="M21 92H231L201 132H56Z"/><path d="M111 59v5m43-5v5m-30 6q8 11 16 0" stroke-linecap="round" fill="none"/><g fill="#fff3bf"><circle cx="82" cy="111" r="8"/><circle cx="127" cy="111" r="8"/><circle cx="172" cy="111" r="8"/></g><path d="M37 137q22 16 44 0q22 16 44 0q22 16 44 0q22 16 44 0" fill="none" stroke="#65babe"/></g><path stroke="#ffafbe" stroke-width="7" stroke-linecap="round" d="M99 73h7m53 0h7"/></svg><small>HÔM NAY · <span id=count></span></small><h1 id=topic></h1><span id=statusText></span><progress id=bar max=2></progress></section>
 <aside><b id=xp></b><b id=streak></b><b id=best></b></aside><p id=rule>+10 XP mỗi phần mỗi ngày · Giữ streak bằng cách học một cấp tiếng Trung và một kỹ năng IELTS trong chủ đề hôm nay. Reading bất kỳ cũng được tính.</p><address id=week style="font-style:normal"></address><details class="book" id="pair"><summary>☁️ Tiến độ trên cloud · <span id="badge">Chỉ lưu trên máy</span></summary>
-<div id="authPanel"><p>Dùng email của tài khoản quản trị Supabase trên cả hai máy. Trên mỗi máy, mở thư bằng trình duyệt dùng để học rồi bấm xác nhận trên trang Relay. Sau khi xác nhận, Relay sẽ gộp tiến độ trên máy với tài khoản này. Sổ tay và bài viết vẫn lưu riêng.</p>
+<div id="authPanel"><p>Dùng email của tài khoản quản trị Supabase trên cả hai máy. Trên mỗi máy, mở thư bằng trình duyệt dùng để học rồi bấm xác nhận trên trang Relay. Sau khi xác nhận, Relay sẽ gộp tiến độ trên máy với tài khoản này. Điểm IELTS gần nhất cũng được đồng bộ. Sổ tay, câu trả lời và bài viết vẫn lưu riêng. Trên điện thoại, hãy mở thư mới nhất bằng Chrome hoặc Safari. Nếu gặp lỗi 404, quay lại Relay và yêu cầu liên kết mới.</p>
 <form id="mailForm"><input type=email required autocomplete=email id="email" placeholder="Email của bạn"><button>Gửi liên kết đăng nhập</button></form>
 <label id="verifyLabel" hidden>Nhập lại email đã nhận liên kết để xác nhận trên trình duyệt này.<input type="email" autocomplete="off" placeholder="Email nhận liên kết" id="verifyEmail"></label><button class="finish" id="approve" hidden>Xác nhận đồng bộ</button></div>
 <p hidden id="account"><span id="me"></span> <button id="retry">Đồng bộ ngay</button> <button id="logout">Đăng xuất</button></p>
@@ -38,7 +38,7 @@ function save(){try{localStorage.relay1=JSON.stringify(s)}catch{el('warn').textC
 function say(id,lang,rate=.85){if(!window.speechSynthesis)return alert('Trình duyệt chưa hỗ trợ đọc câu.');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(el(id).textContent);u.lang=lang;u.rate=rate;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))alert('Kiểm tra giọng đọc '+lang+' trên máy.')};speechSynthesis.speak(u)}
 function completion(r,m){return Number(['cn','zh1','zh2'].some(k=>r[m+k])||Object.keys(r).some(k=>/^0h\d+$/.test(k)&&r[k]))+Number(['en','listen','write1','write2'].some(k=>r[m+k])||[0,1,2].some(n=>r['0read'+n]))}
 function lessonKey(k){return (k.startsWith('read')||k.startsWith('h')?0:i)+k}
-function toggle(k){let key=lessonKey(k);d[key]=!d[key];d['v'+key]=Math.max(Date.now(),(d['v'+key]||0)+1);save();update();if(k.startsWith('h'))render();pushSync()}
+function toggle(k){let key=lessonKey(k);d[key]=!d[key];d['v'+key]=Math.max(Date.now(),(d['v'+key]||0)+1);save();update();window.paint13?.();if(k.startsWith('h'))render();pushSync()}
 function stats(){
 let xp=0,run=0,best=0,last=-1,won=new Set()
 for(const t of Object.keys(s).filter(k=>/^\d+$/.test(k)).map(Number).sort((a,b)=>a-b)){
@@ -155,7 +155,7 @@ function shelf9(){
  return '<option value="'+j+'">'+(a?.done?'✓ '+a.score+'/'+a.answers.length+' · ':a?'◷ Đang làm · ':'')+testLabel(j)+' · '+esc(name)+'</option>'}).join('')
  let last=s['recent'+tab]
  let recent=Number.isInteger(last)&&s[testKey(k,last)]&&!completed(last)?'<button id=continue9>Tiếp tục '+testLabel(last)+'</button>':''
- lab.insertAdjacentHTML('afterbegin','<div class=mint id=shelf9><h3>Relay · '+(k?'Academic Reading':'Listening')+'</h3><p>'+long.filter(completed).length+'/9 đề · '+ids.filter(completed).length+'/'+ids.length+' bài ngắn</p><small>Đề luyện tự soạn theo dạng IELTS. Bài mới có văn bản và thời lượng nghe ngắn hơn đề thật. Kết quả lưu trên trình duyệt này.</small><label>Thi thử · 40 câu · '+(k?60:30)+' phút<select id=full9 aria-label="Chọn đề thi thử">'+options(long)+'</select></label><button class=finish id=open9>Mở đề thi thử</button> '+recent+'<details><summary>Kho bài ngắn · 3 câu mỗi bài</summary><select id=mini9 aria-label="Chọn bài ngắn">'+options(ids)+'</select><button id=short9>Mở bài ngắn</button></details></div>')
+ lab.insertAdjacentHTML('afterbegin','<div class=mint id=shelf9><h3>Relay · '+(k?'Academic Reading':'Listening')+'</h3><p>'+long.filter(completed).length+'/9 đề · '+ids.filter(completed).length+'/'+ids.length+' bài ngắn</p><small>Đề luyện tự soạn theo dạng IELTS. Bài mới có văn bản và thời lượng nghe ngắn hơn đề thật. Điểm lần nộp gần nhất có thể đồng bộ. Đáp án và lịch sử chi tiết lưu trên máy.</small><label>Thi thử · 40 câu · '+(k?60:30)+' phút<select id=full9 aria-label="Chọn đề thi thử">'+options(long)+'</select></label><button class=finish id=open9>Mở đề thi thử</button> '+recent+'<details><summary>Kho bài ngắn · 3 câu mỗi bài</summary><select id=mini9 aria-label="Chọn bài ngắn">'+options(ids)+'</select><button id=short9>Mở bài ngắn</button></details></div>')
  el('full9').value=first;el('mini9').value=ids.find(j=>!completed(j))??-1
  el('open9').onclick=()=>openPractice(+el('full9').value)
  el('short9').onclick=()=>openPractice(+el('mini9').value)
@@ -209,7 +209,7 @@ function mockPage(){
  el('startExam').onclick=()=>{s[key]={answers:Array(all.length).fill(''),part:0,end:Date.now()+mins*60000};save();render()};return
  }
  let norm=v=>v.trim().toLowerCase().replace(/\s+/g,' '),correct=j=>all[j][1].split('/').map(norm).includes(norm(run.answers[j]))
- function finish(){if(run.done)return;run.done=true;run.score=all.filter((_,j)=>correct(j)).length;save();render();lab.scrollIntoView()}
+ function finish(){if(run.done)return;run.done=true;run.score=all.filter((_,j)=>correct(j)).length;put13(key,run.score);render();lab.scrollIntoView()}
  if(!run.done&&run.end<=Date.now()){finish();return}
  let k=run.part,part=partsOfTest[k],baseNo=partsOfTest.slice(0,k).reduce((n,t)=>n+t.q.length,0)
  const opts={T:'TRUE~FALSE~NOT GIVEN',Y:'YES~NO~NOT GIVEN',P:'A~B~C~D~E~F~G',M:'A Mira Chen~B Daniel Ortiz~C Helen Park',W:'A Time limit~B Age restriction~C Change of location~D Need for ventilation~E Extra fee~F Donations welcome~G Photographic record',S:'A Omit it~B Use a written extract~C Record it again~D Change the chart type~E Add missing details'}
@@ -616,7 +616,7 @@ function addAI(key,one,topic,table,b){
  state.textContent='Đang chấm 4 tiêu chí…'
  let result=await puter.ai.chat(makePrompt(one,topic,table,essay),{model:'gpt-4.1-mini',max_tokens:4000})
  let data=parseGrade(result,essay)
- s[cache]={essay,data};save();paint()
+ s[cache]={essay,data};put13(key,band13(data));paint()
  state.textContent='Đã chấm xong. Kết quả lưu trên trình duyệt này.'
  }catch(err){
  state.textContent=err instanceof SyntaxError||err.message==='format'?'AI trả về thiếu dữ liệu. Chưa thể hiển thị band đáng tin cậy.':'Kết nối hoặc chấm chưa thành công. Kiểm tra mạng, quyền mở cửa sổ đăng nhập và hạn mức Puter. Bản nháp vẫn còn.'
@@ -680,7 +680,7 @@ function quiz(items,key,zh=false){
  s[key]??={}
  items.forEach((_,j)=>{let b=el('ans'+j);b.value=s[key][j]||'';b.oninput=()=>{s[key][j]=b.value;save();el('why'+j).textContent='';el('total').textContent=''}})
  el('resetQuiz').onclick=()=>{s[key]={};save();quiz(items,key,zh)}
- el('score').onclick=()=>{let points=0;items.forEach(([q,v,why],j)=>{let ok=v.some(x=>norm(x)===norm(el('ans'+j).value));points+=+ok;let out=el('why'+j);out.className=ok?'right':'wrong';out.textContent=(ok?'✓ ':'✗ '+v[0]+' · ')+why});el('total').textContent=points+'/'+items.length+' câu đúng'}
+ el('score').onclick=()=>{let points=0;items.forEach(([q,v,why],j)=>{let ok=v.some(x=>norm(x)===norm(el('ans'+j).value));points+=+ok;let out=el('why'+j);out.className=ok?'right':'wrong';out.textContent=(ok?'✓ ':'✗ '+v[0]+' · ')+why});if(/^(listen|read)[0-6]$/.test(key))put13(key,points);el('total').textContent=points+'/'+items.length+' câu đúng'}
 }
 function readLab(){
  let t=texts[reading],vocab=[['allocated','được phân bổ cho một mục đích cụ thể','Each truck was allocated a time slot.'],['durable','bền, dùng được lâu','Durable boxes can survive repeated use.'],['threshold','ngưỡng mà khi vượt qua sẽ có thay đổi','Send an alert when delays exceed the agreed threshold.']][reading]
@@ -817,10 +817,18 @@ function snapshot(){
  for(let k in r)if(/^[0-6](p[0-4]|cn|en|h(?:[0-9]|[1-6][0-9]|7[0-3])|zh[12]|listen|read[0-2]|write[12])$/.test(k))out[k]=[!!r[k],r['v'+k]||0]
  if(Object.keys(out).length)rows[t]=out
  }
- return {start:s.start,rows}
+ return {start:s.start,rows,results13:s.results13||{}}
 }
 function merge(p,persist=true){
  if(!Number.isInteger(p.start)||p.start<1||!p.rows)throw Error()
+ for(const [id,a] of Object.entries(p.results13||{})){
+ if(!/^(?:mockA[23](?:short[1-9][0-9]?|full[2-9])?|speak[0-6]|essay[0-6][12]|listen[0-6]|read[0-2])$/.test(id)||!Array.isArray(a)||a.length!==2)continue
+ const max=id.startsWith('listen')||id.includes('short')?3:id.startsWith('read')?7:id.startsWith('mock')?40:9
+ if(!Number.isFinite(a[0])||a[0]<0||a[0]>max||!Number.isSafeInteger(a[1])||a[1]<1)continue
+ const dest=s.results13??={}
+ if(!dest[id]||dest[id][1]<a[1]||(dest[id][1]===a[1]&&dest[id][0]<a[0]))dest[id]=a
+ }
+ window.paint13?.()
  let old=today
  s.start=Math.min(p.start,s.start)
  for(let [t,row] of Object.entries(p.rows)){
@@ -856,7 +864,7 @@ el('mailForm').onsubmit=async e=>{
  e.preventDefault()
  let b=e.target.querySelector('button');b.disabled=true
  try{
- await call('/auth/v1/otp',{email:el('email').value.trim(),create_user:true})
+ await call('/auth/v1/otp?redirect_to='+encodeURIComponent('https://julynn09feb-afk.github.io/relay-study/index.html'),{email:el('email').value.trim(),create_user:true})
  localStorage.relayRequested=el('email').value.trim().toLowerCase()
  notice('Chờ email','Bấm Confirm your mail hoặc Log In trong thư mới nhất. Trên trang Relay vừa mở, bấm nút Đồng bộ. Kiểm tra thư rác nếu chưa thấy. Dịch vụ mặc định chỉ gửi tới email thuộc nhóm quản trị.')
  }catch(e){notice('Chưa gửi được',e.status===429?'Đã tới giới hạn gửi email. Hãy thử lại sau.':'Kiểm tra mạng và email tài khoản Supabase.')}finally{b.disabled=false}
@@ -951,7 +959,7 @@ window.addEventListener('storage',e=>{
  if(other.notes!==undefined){s.notes=other.notes;el('notes').value=other.notes}
  for(let t in rows)for(let k of Object.keys(other[t]).filter(k=>/^[0-6]draft$/.test(k)))(s[t]??={})[k]=other[t][k]
  el('draft').value=d[i+'draft']||''
- merge({rows,start:other.start},false);historyList()
+ merge({rows,start:other.start,results13:other.results13},false);historyList()
  }
 })
 window.addEventListener('focus',pushSync)
@@ -1056,7 +1064,7 @@ function screenFor(key,jump=true){
 window.openRelayLesson=()=>screenFor(lessonKey())
 window.openRelayCloud=()=>screenFor('cloud')
 render=function(){original();screenFor(/^(cn|en)/.test(screen)?lessonKey():screen,false)}
-screenFor(cloud.open?'cloud':'top',false)
+screenFor((cloud.open||location.hash==='#cloud')?'cloud':'top',false)
 })()
 </script>
 <style>
@@ -1139,4 +1147,112 @@ paint()
 })()
 </script>
 
+<style>
+#rail .ielts button{display:grid;grid-template-columns:1fr auto;gap:2px 4px}
+#rail .ielts output{font-size:12px;font-weight:600;color:#16634e;background:transparent;padding:0;margin:0;grid-column:1/-1}
+#rail .ielts button[aria-current] i{color:inherit}
+#rail .ielts button span{min-width:0}
+#rail .ielts h4{letter-spacing:.45px}
+#rail .ielts li{list-style:none}
+#rail [data-key^=en][aria-expanded]{gap:6px}
+#rail [data-key^=en] output{padding:2px 5px}
+#self13 select{margin:6px}
+</style>
+<script>
+function put13(key,score){
+ const store=s.results13??={}
+ store[key]=[score,Math.max(Date.now(),(store[key]?.[1]||0)+1)]
+ save();window.paint13?.();pushSync()
+}
+function band13(data){return Math.round(data.criteria.reduce((t,c)=>t+c.band,0)/2)/2}
+;(()=>{
+ const rail=el('rail'),all=[],groups=[],results=s.results13??={}
+ const mobile=()=>matchMedia('(max-width:980px)').matches
+ const days=()=>Object.keys(s).filter(t=>/^\d+$/.test(t))
+ const current=()=>tab===1?'speak'+i:tab===4?'essay'+i+task:mock?testKey(tab-2,chosenTest):tab===2?'listen'+i:'read'+reading
+ function show(n){
+ for(const g of groups){g.list.hidden=g.n!==n;g.head.setAttribute('aria-expanded',String(g.n===n))}
+ if(n)for(const h of rail.querySelectorAll('[data-key^=cn][aria-expanded]')){h.setAttribute('aria-expanded','false');el(h.getAttribute('aria-controls')).hidden=true}
+ }
+ for(let n=1;n<=4;n++){
+ const head=rail.querySelector('[data-key="en'+n+'"]'),list=document.createElement('ul'),badge=document.createElement('output')
+ list.id='englishList'+n;list.className='chapters ielts';list.hidden=true;head.after(list);head.append(badge)
+ head.setAttribute('aria-controls',list.id)
+ groups.push({head,list,badge,n})
+ head.onclick=()=>{
+ const opening=list.hidden
+ if(opening&&!mobile()&&(tab!==n||lab.hidden)){if(tab!==n)setTab(n);window.openRelayLesson()}
+ show(opening?n:0)
+ if(opening){head.scrollIntoView({block:'nearest'});if(mobile())rail.scrollTop+=head.getBoundingClientRect().top-85}
+ }
+ function heading(name){let li=document.createElement('li');li.innerHTML='<h4>'+name+'</h4>';list.append(li)}
+ function row(key,name,open,den,flag){
+ const li=document.createElement('li'),b=document.createElement('button'),label=document.createElement('span'),tick=document.createElement('em'),result=document.createElement('output')
+ label.textContent=name;tick.textContent='✓';tick.setAttribute('aria-label','Đã học')
+ b.append(label,tick,result);li.append(b);list.append(li)
+ all.push({key,n,b,tick,result,den,flag})
+ b.onclick=()=>{if(mobile())rail.querySelector('button').click();tab=n;mock=false;open();window.openRelayLesson()}
+ if(!results[key]){
+ const old=s[key]?.done?s[key]:s[key+'history']?.at(-1)
+ if(old&&Number.isFinite(old.score))results[key]=[old.score,1]
+ if(key.startsWith('essay')&&s['grade-'+key]?.data)results[key]=[band13(s['grade-'+key].data),1]
+ }
+ }
+ if(n===1){
+ heading('Bài nói · Parts 1–3')
+ lessons.forEach((l,j)=>row('speak'+j,num9(j+1)+' · '+l[0],()=>choose(j),9,j+'en'))
+ }else if(n===4){
+ labels.forEach((set,t)=>{heading('Writing Task '+(t+1));set.forEach((name,j)=>row('essay'+j+(t+1),num9(j+1)+' · '+name,()=>{task=t+1;choose(j)},9,j+'write'+(t+1)))})
+ }else{
+ heading('Bài học')
+ if(n===2)lessons.forEach((l,j)=>row('listen'+j,num9(j+1)+' · '+l[0],()=>choose(j),3,j+'listen'))
+ else texts.forEach((t,j)=>row('read'+j,num9(j+1)+' · '+t[0],()=>{reading=j;render()},7,'0read'+j))
+ const test=id=>row(testKey(n-2,id),testLabel(id)+' · '+testParts(n-2,id)[0].title,()=>openPractice(id),id<0?3:40)
+ heading('Đề luyện · 40 câu')
+ for(let j=0;j<9;j++)test(j)
+ heading('Mini · 3 câu')
+ practiceBank.mini[n-2].forEach((_,j)=>test(-1-j))
+ }
+ }
+ function paint(){
+ const times=days(),counts=[0,0,0,0,0]
+ for(const r of all){
+ const score=results[r.key]?.[0],has=Number.isFinite(score)
+ const done=has||!!(r.flag&&times.some(t=>s[t][r.flag]))
+ r.tick.hidden=!done
+ if(done)counts[r.n]++
+ let str=''
+ if(has)str=r.n===1?'Tự chấm · '+score.toFixed(1)+'/9':r.n===4?'AI · Band '+score.toFixed(1):score+'/'+r.den+(r.den===40?' · Band '+bandFor(score,r.n===2):'')
+ else if(done)str='Chưa có điểm'
+ if(r.result.textContent!==str)r.result.textContent=str
+ r.result.hidden=!str
+ if(!lab.hidden&&tab===r.n&&current()===r.key)r.b.setAttribute('aria-current','page')
+ else r.b.removeAttribute('aria-current')
+ }
+ for(const g of groups)g.badge.textContent=counts[g.n]+'/'+all.filter(r=>r.n===g.n).length
+ }
+ window.paint13=paint
+ const before=window.syncLessons
+ window.syncLessons=jump=>{
+ before(jump)
+ if(!lab.hidden&&tab===1&&!el('self13')){
+ const key=current(),box=document.createElement('div')
+ box.id='self13';box.className='mint'
+ box.innerHTML='<b>Tự đánh giá Speaking</b><p>Nghe lại phần nói của mình. Cân nhắc độ trôi chảy, từ vựng, ngữ pháp và phát âm. Điểm này do bạn tự nhập.</p><label>Band tự chấm<select id=selfBand><option value="">Chọn điểm</option>'+Array.from({length:19},(_,j)=>'<option value="'+j/2+'">'+(j/2).toFixed(1)+'</option>').join('')+'</select></label><button>Lưu điểm</button> <output aria-live="polite"></output>'
+ lab.append(box)
+ const select=el('selfBand')
+ select.value=results[key]?.[0]??''
+ box.querySelector('button').onclick=()=>{if(!select.value)return select.focus();put13(key,+select.value);box.querySelector('output').textContent='✓ Đã lưu'}
+ }
+ paint()
+ if(!lab.hidden&&tab>=1&&tab<=4){
+ let g=groups[tab-1],active=g.list.querySelector('[aria-current]')
+ if(jump||g.list.hidden)show(tab)
+ if(active&&!g.list.hidden){const pos=active.getBoundingClientRect().top-g.list.getBoundingClientRect().top;if(pos<0||pos+active.offsetHeight>g.list.clientHeight)g.list.scrollTop+=pos-g.list.clientHeight/3}
+ }else if(jump)show(0)
+ }
+ for(const h of rail.querySelectorAll('[data-key^=cn]'))h.addEventListener('click',()=>show(0))
+ show(0);paint();save()
+})()
+</script>
 </html>
