@@ -896,7 +896,7 @@ async function receive(){
  if(recheck&&el('verifyEmail').value.trim().toLowerCase()!==user.email.toLowerCase())return notice('Email chưa khớp','Hãy nhập đúng địa chỉ nhận thư. Không xác nhận liên kết do người khác gửi.')
  s.cloudOwner=user.id;save()
  login({access_token:token,refresh_token:refresh,expires_at:Math.floor(Date.now()/1000)+Number(hash.get('expires_in')||3600),user:{id:user.id,email:user.email}})
- localStorage.removeItem('relayRequested');b.hidden=true;pushSync()
+ localStorage.removeItem('relayRequested');b.hidden=true;pushSync();window.resumeCam16?.()
  }
  }catch{notice('Liên kết không hợp lệ','Không xác minh được liên kết. Kiểm tra mạng và yêu cầu email mới nếu cần.')}
 }
@@ -1062,7 +1062,7 @@ function screenFor(key,jump=true){if(jump)window.closeCam15?.();
  node.tabIndex=-1;node.focus({preventScroll:true});window.scrollTo(0,0)
  }
 }
-window.camRoute15=()=>screenFor('cam');window.openRelayLesson=()=>screenFor(lessonKey())
+window.camRoute15=(view='cam')=>screenFor(view);window.openRelayLesson=()=>screenFor(lessonKey())
 window.openRelayCloud=()=>screenFor('cloud')
 render=function(){original();screenFor(/^(cn|en)/.test(screen)?lessonKey():screen,false)}
 screenFor((cloud.open||location.hash==='#cloud')?'cloud':'top',false)
@@ -1396,6 +1396,15 @@ window.home15=home15
 })()
 </script>
 <style>
+#cam15 #cards15{display:block;margin:0}
+#cam15 #cards15>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#cards15 b{grid-column:1/-1}
+#cam15 #vol15,#cam15 #tests16{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#cam15 #tests16{grid-template-columns:repeat(4,minmax(0,1fr))}
+#cam15 #vol15 button,#cam15 #tests16 button{padding:11px 1px;min-height:44px}
+#cam15 #info15{font-size:14px;color:#655673}
+#cam15 #cards15 button{min-height:52px;font-weight:600}
+@media(max-width:520px){#cam15 #cards15>div{grid-template-columns:1fr;padding:12px}#cam15 #vol15 button{font-size:13px}#cam15 #vol15{grid-template-columns:repeat(3,minmax(0,1fr))}#cam15 #tests16{gap:3px}#cam15 .camGrid>article{max-width:100%}}
 #resume15[hidden],#cam15[hidden]{display:none!important}
 #cam15{margin-top:12px;padding:clamp(12px,2vw,24px);overflow-wrap:anywhere}
 #cam15 small{color:#6c598b;letter-spacing:0}
@@ -1477,8 +1486,9 @@ let cloudSet=null
 async function open15(n,t,k){
  if(books[n]&&!books[n].remote)return study(n,t,k)
  if(!session||session.user.id!==s.cloudOwner){
+ try{localStorage.pendingCam16=JSON.stringify([n,t,k,Date.now()])}catch{}
  window.openRelayCloud()
- el('message').textContent='Đăng nhập tài khoản học của bạn rồi mở lại Cambridge 17–21 để tải đề riêng.'
+ el('message').textContent='Đăng nhập để mở Cam '+n+' · Test '+t+' · '+skills[k]+'. Hãy xác nhận email trong cùng trình duyệt để quay lại đề này.'
  return
  }
  const id=++epoch,owner=session.user.id
@@ -1505,17 +1515,15 @@ async function open15(n,t,k){
  cloudSet=pack
  books[n]={...pack.pages,remote:true,audio:pack.audio}
  study(n,t,k)
- }catch{if(id===epoch)message.textContent='Chưa tải được đề. Kiểm tra mạng và tài khoản Đồng bộ cloud, hoặc nhập gói riêng ở cuối trang.'}
+ }catch{if(id===epoch)message.textContent='Chưa tải được đề. Kiểm tra mạng và tài khoản Đồng bộ cloud, hoặc mở Cài đặt để dùng gói trên máy.'}
 }
 
-function library(){
+let test16=1
+function settings16(){
  clean()
- cam15.innerHTML='<h2>Cambridge · Academic</h2><small>17–21 · 20 bộ đề · 4 kỹ năng</small><nav id=vol15></nav><p id=info15 role=status></p><main id=cards15 class=camShelf></main>'
- for(const n of [17,18,19,20,21]){
- let b=document.createElement('button');b.textContent='Cam '+n+(books[n]&&!books[n].remote?' ✓':'');b.className=currentBook===n?'camTab':'';b.onclick=()=>{currentBook=n;library()};el('vol15').append(b)
- }
- if(!local[17]){
- cam15.insertAdjacentHTML('beforeend','<details '+' '+'><summary>Nhập gói đề riêng trên thiết bị này</summary><p>Chọn một hoặc nhiều tệp Cambridge-XX.relay trong thư mục Goi-Cambridge. Tài liệu được lưu trong trình duyệt. Khi đổi thiết bị, hãy nhập lại gói đề. Chỉ điểm Reading và Listening được đồng bộ nếu đã đăng nhập.</p><input id=load15 type=file multiple aria-label="Nhập gói Cambridge"></details>')
+ cam15.innerHTML='<h2>Cài đặt</h2><small>Cambridge · Lưu trên thiết bị</small><p id=info15 role=status></p>'
+  if(!local[17]){
+ cam15.insertAdjacentHTML('beforeend','<details open><summary>Nhập gói đề riêng trên thiết bị này</summary><p>Chọn một hoặc nhiều tệp Cambridge-XX.relay trong thư mục Goi-Cambridge. Tài liệu được lưu trong trình duyệt. Nếu đã đăng nhập cloud, bạn có thể mở đề trực tiếp mà không cần nhập tệp. Chỉ điểm Reading và Listening được đồng bộ nếu đã đăng nhập.</p><input id=load15 type=file multiple aria-label="Nhập gói Cambridge"></details>')
  el('load15').onchange=async e=>{
  const input=e.target;input.disabled=true
  let saved=0,failed=0
@@ -1523,14 +1531,36 @@ function library(){
  const data=await unpack(file);books[data.n]=data;currentBook=data.n
  if(db){await new Promise((ok,fail)=>{const tx=db.transaction('books','readwrite');tx.oncomplete=ok;tx.onabort=fail;tx.objectStore('books').put(file.slice(),data.n)});saved++}else failed++
  }catch{failed++}
- if(cam15.hidden)return
- library()
+ if(cam15.hidden||!el("load15")||el("load15")!==input)return
+ settings16()
  el('info15').textContent='Đã lưu '+saved+' gói trên máy.'+(failed?' Có '+failed+' gói chưa lưu được. Kiểm tra tệp và dung lượng trống.':'')
  }
  }
  
- el('info15').textContent=((!books[currentBook]||books[currentBook].remote)?session?'☁ Tải riêng từng đề khi chọn. ':'☁ Chọn đề để đăng nhập cloud, hoặc nhập gói riêng bên dưới. ':'')+'Làm bài trước, nộp để xem kết quả và sửa lỗi. Bài làm được lưu trên máy.'
- for(let t=1;t<=4;t++){
+
+ if(local[17])el('info15').textContent='Đã có đủ 5 cuốn trên máy.'
+ else el('info15').textContent='Gói đã lưu trên máy · '+([17,18,19,20,21].filter(n=>books[n]&&!books[n].remote).join(', ')||'Chưa có')
+ const back=document.createElement('button');back.textContent='Mở kho Cambridge →';back.onclick=()=>home.click();cam15.append(back)
+}
+const settings=document.createElement('button')
+settings.dataset.key='settings';settings.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>Cài đặt'
+rail.append(settings)
+settings.onclick=async()=>{
+ if(!el('veil').hidden)rail.querySelector('button').click()
+ window.camRoute15('settings');cam15.hidden=false
+ const stamp=epoch;await ready;if(stamp===epoch)settings16()
+}
+function library(){
+ clean()
+ cam15.innerHTML='<h2>Cambridge · Academic</h2><small>17–21 · 20 bộ đề · 4 kỹ năng</small><nav aria-label="Chọn cuốn" id=vol15></nav><nav aria-label="Chọn Test" id=tests16></nav><p id=info15 role=status></p><main id=cards15 class=camShelf></main>'
+ for(const n of [17,18,19,20,21]){
+ let b=document.createElement('button');b.textContent='Cam '+n+(books[n]&&!books[n].remote?' ✓':'');b.className=currentBook===n?'camTab':'';b.setAttribute('aria-pressed',String(currentBook===n));b.onclick=()=>{currentBook=n;test16=1;library()};el('vol15').append(b)
+ }
+ el('info15').textContent=((!books[currentBook]||books[currentBook].remote)?session?'☁ Tải riêng từng đề khi chọn. ':'☁ Đăng nhập lần đầu để mở đề riêng. ':'')+'Làm bài trước, nộp để xem kết quả và sửa lỗi. Bài làm được lưu trên máy.'
+ for(let j=1;j<=4;j++){
+ const b=document.createElement('button');b.textContent='Test '+j;b.className=test16===j?'camTab':'';b.setAttribute('aria-pressed',String(j===test16));b.onclick=()=>{test16=j;library()};el('tests16').append(b)
+ }
+ {const t=test16
  let box=document.createElement('div');box.innerHTML='<b>Cam '+currentBook+' · Test '+t+'</b>'
  for(const [k,title] of Object.entries(skills)){
  const id='cam'+currentBook+t+k,a=s[id],score=s.results13?.[id]?.[0]
@@ -1545,7 +1575,7 @@ function library(){
 home.onclick=async()=>{
  if(!el('veil').hidden)rail.querySelector('button').click()
  window.camRoute15();cam15.hidden=false
- await ready;library()
+ const stamp=epoch;await ready;if(epoch===stamp)library()
 }
 const normalize15=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^not\s*given$/,'ng').replace(/(\d),(?=\d{3})/g,'$1').replace(/^(?:the )?(\d+)(?:th)? (?:of )?(january|april)$/,'$1 $2').replace(/(\d):(\d\d)/g,'$1.$2').replace(/^(?:£|\$)/,'').replace(/[\s_’-]+/g,' ').trim().replace(/^(?=[\d ]+$)([\d ]+)$/,v=>v.replace(/ /g,''))
 function check15(keys,answers){
@@ -1610,6 +1640,7 @@ function explain15(key,typed,num,k,pages,meta){
  return area+' · '+clue
 }
 function study(n,t,k){
+ try{localStorage.removeItem("pendingCam16")}catch{}
  clean();window.scrollTo(0,0)
  const version=epoch,id='cam'+n+t+k,meta=books[n],{question,script,passages}=files(n,t,k),listen=k==='L',auto=listen||k==='R',keys=meta.keys[(t-1)*2+Number(k==='R')],limit=listen?30:k==='S'?15:60
  const a=s[id]??={answers:Array(auto?40:k==='S'?3:2).fill(''),page:0,track:0}
@@ -1698,6 +1729,13 @@ function study(n,t,k){
  }catch{why.textContent='Chưa kết nối được AI. Hãy mở phần đối chiếu với sách hoặc thử lại.'}finally{ai.disabled=false}
  }
  })
+}
+window.resumeCam16=async()=>{
+ try{
+ const [n,t,k,at]=JSON.parse(localStorage.pendingCam16||'[]');localStorage.removeItem('pendingCam16')
+ if(![17,18,19,20,21].includes(n)||![1,2,3,4].includes(t)||!Object.hasOwn(skills,k)||!(Date.now()-at<3600000))return
+ currentBook=n;test16=t;await home.onclick();if(el('cards15')&&!cam15.hidden)open15(n,t,k)
+ }catch{}
 }
 window.camStart15=home.onclick
 if(location.hash==='#cambridge'||local[17]&&!location.hash)home.click()
