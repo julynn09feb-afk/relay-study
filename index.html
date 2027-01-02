@@ -836,7 +836,7 @@ function merge(p,persist=true){
  el('count').textContent='NGÀY '+(today+1)+'/7'
  el('topic').textContent=lessons[today][0]
  if(old!==today&&i===old)choose(today)
- if(persist)save();update();paintAgenda()
+ if(persist)save();update();paintAgenda();window.syncLessons?.(false)
 }
 
 const base='https://hwkjlqwenxfpegxzbpcy.supabase.co',apiKey='sb_publishable_GCrNmgt5YiCv59CoeFBXpQ_6k0BT1De'
@@ -1047,6 +1047,7 @@ function screenFor(key,jump=true){
  title.hidden=key==='top'||key==='plan'||key==='cloud'
  title.textContent=study?(tab===0?levels[level]:tab===5?'Sổ tay':'IELTS · '+btns[tab].textContent):''
  active(key)
+ window.syncLessons?.(jump)
  if(jump){
  const node=study?title:key==='plan'?plan:key==='cloud'?cloud:summary[0]
  node.tabIndex=-1;node.focus({preventScroll:true});window.scrollTo(0,0)
@@ -1058,4 +1059,84 @@ render=function(){original();screenFor(/^(cn|en)/.test(screen)?lessonKey():scree
 screenFor(cloud.open?'cloud':'top',false)
 })()
 </script>
+<style>
+#rail .chapters{display:block;margin:3px 0 9px 17px;border-left:1px solid #ded3ec;padding-left:5px;max-height:42dvh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d4c5e8 transparent}
+#rail .chapters button{font-size:13px;line-height:1.45;align-items:flex-start;padding:8px 6px;gap:6px}
+#rail .chapters span{flex:1;overflow-wrap:anywhere}
+#rail .chapters i{font-style:normal;flex:none;font-weight:bold;color:#827391;min-width:18px}
+#rail .chapters em{width:17px;height:17px;border-radius:50%;background:#cef2e4;color:#16634e;text-align:center;font:700 13px/17px sans-serif;flex:none}
+#rail .chapters h4{font-size:11px;margin:12px 6px 3px}
+#rail button[aria-expanded]{gap:9px}
+#rail button[aria-expanded]::after{content:'›';font-size:21px;line-height:1;transition:transform .15s}
+#rail button[aria-expanded=true]::after{transform:rotate(90deg)}
+</style>
+<script>
+;(()=>{
+const rail=el('rail'),groups=[],rows=[]
+const mobile=()=>matchMedia('(max-width:980px)').matches
+function expand(n){
+ for(const g of groups){g.list.hidden=g.n!==n;g.head.setAttribute('aria-expanded',String(g.n===n))}
+}
+function paint(){
+ const learned=new Set()
+ for(const t of Object.keys(s))if(/^\d+$/.test(t))for(const k of Object.keys(s[t]))if(/^0h\d+$/.test(k)&&s[t][k])learned.add(+k.slice(2))
+ const current=!lab.hidden&&tab===0&&level>0&&step!==5?(level===2&&!s.app12?34+coursePage:level===2?21+unit:unit):-1
+ for(const g of groups)g.badge.textContent=g.main.filter(k=>learned.has(k)).length+'/'+g.main.length
+ const appLabel=groups[1].list.querySelectorAll('h4')[1];appLabel.textContent='Ứng dụng · '+rows.filter(r=>r.id>=21&&r.id<33&&learned.has(r.id)).length+'/12 bài';for(const r of rows){
+ r.tick.hidden=!learned.has(r.id)
+ if(r.id===current)r.b.setAttribute('aria-current','page')
+ else r.b.removeAttribute('aria-current')
+ }
+}
+for(const n of [1,2]){
+ const head=rail.querySelector('[data-key="cn'+n+'"]'),badge=document.createElement('output'),list=document.createElement('ul')
+ list.className='chapters';list.id='lessons'+n;list.hidden=true;list.style.listStyle='none'
+ head.append(badge);head.after(list);head.setAttribute('aria-controls',list.id)
+ const main=[];groups.push({head,badge,list,n,main})
+ const old=head.onclick
+ head.onclick=()=>{
+ const show=list.hidden||(!mobile()&&(lab.hidden||tab!==0||level!==n))
+ if(show&&!mobile())old()
+ expand(show?n:0)
+ if(show&&mobile())head.scrollIntoView({block:'nearest'})
+ }
+ function row(j,title,id,app=false,review=false){
+ const li=document.createElement('li'),b=document.createElement('button'),num=document.createElement('i'),name=document.createElement('span'),tick=document.createElement('em')
+ if(!app&&!review)main.push(id)
+ num.textContent=review?'↺':String(j+1).padStart(2,'0')
+ name.textContent=title;tick.textContent='✓';tick.setAttribute('aria-label','Đã học')
+ b.append(num,name,tick);li.append(b);list.append(li);rows.push({b,tick,id})
+ b.onclick=()=>{
+ if(mobile())rail.querySelector('button').click()
+ tab=0;mock=false;s.level=level=n
+ step=drill=groupNo=practiceGroup=practice40=batch40=mode40=extraPart=0
+ if(n===1)s.unit=unit=j
+ else{ s.app12=app;if(app)s.unit5=unit=j;else s.coursePage=coursePage=j }
+ save();render();window.openRelayLesson()
+ }
+ }
+ function section(text){let line=document.createElement('li');line.innerHTML='<h4>'+text+'</h4>';list.append(line)}
+ if(n===2){
+ section('Đề cương · 40 bài')
+ for(let j=0;j<40;j++)row(j,j<28?program.topics[j][0]:'Ôn tổng hợp · '+course5.units[j-28][0],34+j)
+ section('Ứng dụng · 12 bài')
+ }
+ const data=n===1?units:course5.units,base=n===1?0:21
+ data.forEach((u,j)=>row(j,u[0],base+j,n===2))
+ row(data.length,'Ôn tập cuối khóa',base+data.length,n===2,true)
+}
+expand(0)
+window.syncLessons=jump=>{
+ paint()
+ const selected=rail.querySelector('.chapters [aria-current]')
+ if(jump&&!selected)expand(0);if(selected&&(jump||selected.closest('ul').hidden)){
+ expand(level)
+ const list=selected.closest('ul')
+ list.scrollTop+=selected.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight/3
+ }
+}
+paint()
+})()
+</script>
+
 </html>
