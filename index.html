@@ -7,7 +7,7 @@ body{background:linear-gradient(125deg,#fff5f7,#f4efff 55%,#ecf9f7);min-height:1
 <header><strong>⚓ Relay</strong><span id=date></span></header><p id=warn></p>
 <section><svg viewBox="0 0 250 160" aria-hidden="true"><g fill="#fff"><ellipse cx="132" cy="136" rx="100" ry="14"/><path d="M22 45q-4-17 13-17q15-31 32 0q22 0 17 17Z"/></g><g stroke="#684f77" stroke-width="4" stroke-linejoin="round"><path fill="#fff9ee" d="M86 102V53L82 17L116 37Q134 31 151 37L182 16L180 58V102Z"/><path fill="#ffb4c5" d="M21 92H231L201 132H56Z"/><path d="M111 59v5m43-5v5m-30 6q8 11 16 0" stroke-linecap="round" fill="none"/><g fill="#fff3bf"><circle cx="82" cy="111" r="8"/><circle cx="127" cy="111" r="8"/><circle cx="172" cy="111" r="8"/></g><path d="M37 137q22 16 44 0q22 16 44 0q22 16 44 0q22 16 44 0" fill="none" stroke="#65babe"/></g><path stroke="#ffafbe" stroke-width="7" stroke-linecap="round" d="M99 73h7m53 0h7"/></svg><small>HÔM NAY · <span id=count></span></small><h1 id=topic></h1><span id=statusText></span><progress id=bar max=2></progress></section>
 <aside><b id=xp></b><b id=streak></b><b id=best></b></aside><p id=rule>+10 XP mỗi phần mỗi ngày · Giữ streak bằng cách học một cấp tiếng Trung và một kỹ năng IELTS trong chủ đề hôm nay. Reading bất kỳ cũng được tính.</p><address id=week style="font-style:normal"></address><details class="book" id="pair"><summary>☁️ Tiến độ trên cloud · <span id="badge">Chỉ lưu trên máy</span></summary>
-<div id="authPanel"><p>Dùng email của tài khoản quản trị Supabase trên cả hai máy. Trên mỗi máy, mở thư bằng trình duyệt dùng để học rồi bấm xác nhận trên trang Relay. Sau khi xác nhận, Relay sẽ gộp tiến độ trên máy với tài khoản này. Điểm IELTS gần nhất cũng được đồng bộ. Sổ tay, câu trả lời và bài viết vẫn lưu riêng. Trên điện thoại, hãy mở thư mới nhất bằng Chrome hoặc Safari. Nếu gặp lỗi 404, quay lại Relay và yêu cầu liên kết mới.</p>
+<div id="authPanel"><p>Đăng nhập lần đầu trên mỗi trình duyệt bằng cùng email quản trị Supabase. Relay ghi nhớ phiên và lưu đề đã tải trên máy cá nhân. Trên mỗi máy, mở thư bằng trình duyệt dùng để học rồi bấm xác nhận trên trang Relay. Sau khi xác nhận, Relay sẽ gộp tiến độ trên máy với tài khoản này. Điểm IELTS gần nhất cũng được đồng bộ. Sổ tay, câu trả lời và bài viết vẫn lưu riêng. Trên điện thoại, hãy mở thư mới nhất bằng Chrome hoặc Safari. Nếu gặp lỗi 404, quay lại Relay và yêu cầu liên kết mới.</p>
 <form id="mailForm"><input type=email required autocomplete=email id="email" placeholder="Email của bạn"><button>Gửi liên kết đăng nhập</button></form>
 <label id="verifyLabel" hidden>Nhập lại email đã nhận liên kết để xác nhận trên trình duyệt này.<input type="email" autocomplete="off" placeholder="Email nhận liên kết" id="verifyEmail"></label><button class="finish" id="approve" hidden>Xác nhận đồng bộ</button></div>
 <p hidden id="account"><span id="me"></span> <button id="retry">Đồng bộ ngay</button> <button id="logout">Đăng xuất</button></p>
@@ -100,7 +100,7 @@ By + V-ing|Nêu cách đạt được kết quả. Chủ thể của hành độ
 Passive · should be + past participle|Nhấn mạnh hành động cần làm khi đối tượng được xử lý là trọng tâm.|Unusual discrepancies should be reviewed by a trained employee. A system might accept a valid address without noticing that it belongs to the wrong customer.
 unless + present|Nêu ngoại lệ cho một quy tắc, tương đương if not.|A carrier should compensate passengers unless it can show that the disruption was beyond its control. Even then, it should provide timely information.
 Relative clause · who|Dùng mệnh đề quan hệ để xác định nhóm người muốn nói đến.|Customers who receive consistent support are more likely to place repeat orders. This can reduce the amount a small business spends on advertising.`)
-const lab=el('lab'),parts=Array.from(el('home').children),levels=['Ôn HSK 3','HSK 4','HSK 5'],btns=Array.from(el('tabs').children)
+const lab=el('lab'),parts=Array.from(el('home').children),levels=['Ôn HSK 3','HSK 4 · 3.0','HSK 5'],btns=Array.from(el('tabs').children)
 let tab=0,level=s.level??1,reading=0,task=2,tick
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 s.cards??=[]
@@ -308,7 +308,7 @@ function agenda(n){
  }else{
  let rev=n>=187,l=n<67?1:2,j=rev?(n-187)%40:Math.floor((n-(l===1?7:67))/3),phase=rev?(n-187)%3:(n-7)%3
  let title=(l===1?'HSK 4':'HSK 5')+' · Bài '+(j+1)+' · '+(l===1?units[j][0]:j<28?program.topics[j][0]:course5.units[j-28][0])
- let size=l===1?30:40
+ let size=l===1?50:40
  let v=phase===0?0:phase===1?2:l===1?4:3
  add((rev?'Ôn lại · ':'')+title+' · '+[rev?'Tự kiểm tra nhóm từ đã quên':'Đọc và lưu từ 1–'+size/2,'Đặt câu với từng cấu trúc',l===1?'Đóng vai FWD, viết câu trả lời':'Nhận đọc và tập viết các chữ theo mẫu'][phase],20,()=>zh(l,j,v))
  add([rev?'Nghe lại, chép câu khó':'Nghe bài khóa và tóm tắt 3 ý','Ôn từ '+(size/2+1)+'–'+size,'Đọc lại và viết 3 câu tóm tắt'][phase],15,()=>{zh(l,j,phase===1?0:1);if(phase===1){batch40=2;groupNo=1;render()}})
@@ -442,10 +442,39 @@ function newPractice(body,dialog,grammar){
 let unit=Number.isInteger(s.unit)?s.unit:0,step=0,drill=0
 function unitKey(n){return 'h'+(level===2?n+21:n)}
 function finished(n){return Object.keys(s).some(t=>/^\d+$/.test(t)&&s[t]['0'+unitKey(n)])}
+const hs17={"letters":[["按","àn"],["案","àn"],["傲","ào"],["巴","bā"],["败","bài"],["棒","bàng"],["保","bǎo"],["抱","bào"],["背","bèi"],["倍","bèi"],["笨","bèn"],["鼻","bí"],["毕","bì"],["标","biāo"],["饼","bǐng"],["并","bìng"],["播","bō"],["博","bó"],["膊","bó"],["部","bù"],["擦","cā"],["猜","cāi"],["材","cái"],["彩","cǎi"],["餐","cān"],["操","cāo"],["厕","cè"],["察","chá"],["产","chǎn"],["厂","chǎng"],["晨","chén"],["诚","chéng"],["乘","chéng"],["程","chéng"],["厨","chú"],["础","chǔ"],["窗","chuāng"],["吹","chuī"],["此","cǐ"],["粗","cū"],["村","cūn"],["存","cún"],["达","dá"],["待","dài"],["袋","dài"],["戴","dài"],["弹","tán"],["刀","dāo"],["导","dǎo"],["倒","dǎo"],["登","dēng"],["低","dī"],["底","dǐ"],["递","dì"],["掉","diào"],["订","dìng"],["堵","dǔ"],["肚","dù"],["度","dù"],["断","duàn"],["队","duì"],["顿","dùn"],["尔","ěr"],["翻","fān"],["烦","fán"],["反","fǎn"],["费","fèi"],["份","fèn"],["奋","fèn"],["丰","fēng"],["否","fǒu"],["肤","fū"],["符","fú"],["幅","fú"],["福","fú"],["父","fù"],["付","fù"],["负","fù"],["傅","fù"],["富","fù"],["改","gǎi"],["赶","gǎn"],["敢","gǎn"],["钢","gāng"],["膏","gāo"],["胳","gē"],["格","gé"],["各","gè"],["功","gōng"],["供","gòng"],["购","gòu"],["够","gòu"],["估","gū"],["姑","gū"],["鼓","gǔ"],["挂","guà"],["观","guān"],["管","guǎn"],["光","guāng"],["广","guǎng"],["逛","guàng"],["规","guī"],["咳","hāi"],["寒","hán"],["喊","hǎn"],["汗","hàn"],["航","háng"],["何","hé"],["盒","hé"],["贺","hè"],["厚","hòu"],["呼","hū"],["忽","hū"],["虎","hǔ"],["互","hù"],["户","hù"],["划","huà"],["怀","huái"],["悔","huǐ"],["伙","huǒ"],["货","huò"],["获","huò"],["圾","jī"],["积","jī"],["基","jī"],["及","jí"],["即","jí"],["籍","jí"],["计","jì"],["纪","jì"],["技","jì"],["际","jì"],["济","jì"],["既","jì"],["继","jì"],["寄","jì"],["价","jià"],["减","jiǎn"],["建","jiàn"],["键","jiàn"],["江","jiāng"],["将","jiāng"],["奖","jiǎng"],["降","jiàng"],["郊","jiāo"],["骄","jiāo"],["巾","jīn"],["金","jīn"],["仅","jǐn"],["尽","jìn"],["紧","jǐn"],["禁","jìn"],["京","jīng"],["惊","jīng"],["精","jīng"],["景","jǐng"],["警","jǐng"],["竞","jìng"],["竟","jìng"],["镜","jìng"],["究","jiū"],["举","jǔ"],["拒","jù"],["具","jù"],["剧","jù"],["距","jù"],["聚","jù"],["绝","jué"],["烤","kǎo"],["科","kē"],["棵","kē"],["克","kè"],["肯","kěn"],["恐","kǒng"],["苦","kǔ"],["况","kuàng"],["困","kùn"],["垃","lā"],["拉","lā"],["辣","là"],["懒","lǎn"],["浪","làng"],["厉","lì"],["丽","lì"],["励","lì"],["利","lì"],["例","lì"],["俩","liǎ"],["连","lián"],["联","lián"],["谅","liàng"],["量","liáng"],["列","liè"],["林","lín"],["龄","líng"],["另","lìng"],["流","liú"],["乱","luàn"],["论","lùn"],["落","luò"],["律","lǜ"],["虑","lǜ"],["麻","má"],["馒","mán"],["漫","màn"],["帽","mào"],["貌","mào"],["美","měi"],["梦","mèng"],["迷","mí"],["密","mì"],["免","miǎn"],["秒","miǎo"],["民","mín"],["命","mìng"],["默","mò"],["母","mǔ"],["慕","mù"],["耐","nài"],["恼","nǎo"],["闹","nào"],["内","nèi"],["嗯","ǹg"],["娘","niáng"],["农","nóng"],["弄","nòng"],["暖","nuǎn"],["偶","ǒu"],["排","pái"],["牌","pái"],["判","pàn"],["乓","pāng"],["陪","péi"],["批","pī"],["皮","pí"],["脾","pí"],["篇","piān"],["频","pín"],["品","pǐn"],["聘","pìn"],["乒","pīng"],["评","píng"],["泼","pō"],["破","pò"],["葡","pú"],["普","pǔ"],["戚","qī"],["弃","qì"],["签","qiān"],["歉","qiàn"],["强","qiáng"],["敲","qiāo"],["桥","qiáo"],["巧","qiǎo"],["切","qiè"],["亲","qīn"],["琴","qín"],["青","qīng"],["庆","qìng"],["取","qǔ"],["缺","quē"],["却","què"],["确","què"],["染","rǎn"],["扰","rǎo"],["任","rèn"],["扔","rēng"],["仍","réng"],["入","rù"],["散","sàn"],["森","sēn"],["伤","shāng"],["稍","shāo"],["社","shè"],["摄","shè"],["申","shēn"],["深","shēn"],["甚","shèn"],["省","shěng"],["剩","shèng"],["失","shī"],["拾","shí"],["食","shí"],["使","shǐ"],["氏","shì"],["示","shì"],["式","shì"],["柿","shì"],["释","shì"],["匙","chí"],["首","shǒu"],["授","shòu"],["售","shòu"],["输","shū"],["熟","shú"],["暑","shǔ"],["术","shù"],["帅","shuài"],["顺","shùn"],["硕","shuò"],["死","sǐ"],["松","sōng"],["嗽","sòu"],["速","sù"],["塑","sù"],["酸","suān"],["随","suí"],["孙","sūn"],["台","tái"],["抬","tái"],["态","tài"],["谈","tán"],["汤","tāng"],["躺","tǎng"],["趟","tàng"],["萄","táo"],["讨","tǎo"],["套","tào"],["堂","táng"],["填","tián"],["厅","tīng"],["庭","tíng"],["停","tíng"],["通","tōng"],["童","tóng"],["桶","tǒng"],["痛","tòng"],["土","tǔ"],["推","tuī"],["脱","tuō"],["袜","wà"],["危","wēi"],["微","wēi"],["围","wéi"],["味","wèi"],["温","wēn"],["污","wū"],["无","wú"],["误","wù"],["吸","xī"],["悉","xī"],["惜","xī"],["细","xì"],["咸","xián"],["险","xiǎn"],["线","xiàn"],["羡","xiàn"],["乡","xiāng"],["详","xiáng"],["项","xiàng"],["象","xiàng"],["消","xiāo"],["效","xiào"],["辛","xīn"],["醒","xǐng"],["幸","xìng"],["性","xìng"],["兄","xiōng"],["修","xiū"],["羞","xiū"],["秀","xiù"],["许","xǔ"],["序","xù"],["续","xù"],["血","xuè"],["压","yā"],["亚","yà"],["烟","yān"],["严","yán"],["研","yán"],["盐","yán"],["厌","yàn"],["验","yàn"],["扬","yáng"],["洋","yáng"],["邀","yāo"],["钥","yào"],["叶","yè"],["夜","yè"],["疑","yí"],["艺","yì"],["忆","yì"],["译","yì"],["谊","yì"],["引","yǐn"],["印","yìn"],["赢","yíng"],["永","yǒng"],["勇","yǒng"],["优","yōu"],["幽","yōu"],["尤","yóu"],["由","yóu"],["油","yóu"],["愉","yú"],["与","yǔ"],["预","yù"],["原","yuán"],["约","yuē"],["阅","yuè"],["云","yún"],["允","yǔn"],["杂","zá"],["仔","zǎi"],["暂","zàn"],["则","zé"],["责","zé"],["增","zēng"],["章","zhāng"],["账","zhàng"],["招","zhāo"],["折","zhé"],["针","zhēn"],["争","zhēng"],["整","zhěng"],["证","zhèng"],["之","zhī"],["支","zhī"],["汁","zhī"],["值","zhí"],["职","zhí"],["植","zhí"],["止","zhǐ"],["址","zhǐ"],["指","zhǐ"],["至","zhì"],["志","zhì"],["质","zhì"],["众","zhòng"],["洲","zhōu"],["祝","zhù"],["著","zhù"],["专","zhuān"],["转","zhuǎn"],["赚","zhuàn"],["装","zhuāng"],["资","zī"],["族","zú"],["组","zǔ"],["尊","zūn"],["座","zuò"]],"pen":[["巴","bā"],["保","bǎo"],["抱","bào"],["背","bèi"],["标","biāo"],["并","bìng"],["部","bù"],["餐","cān"],["产","chǎn"],["厂","chǎng"],["晨","chén"],["程","chéng"],["吹","chuī"],["此","cǐ"],["村","cūn"],["达","dá"],["刀","dāo"],["导","dǎo"],["倒","dǎo"],["低","dī"],["掉","diào"],["度","dù"],["断","duàn"],["队","duì"],["烦","fán"],["反","fǎn"],["份","fèn"],["否","fǒu"],["父","fù"],["改","gǎi"],["敢","gǎn"],["各","gè"],["够","gòu"],["挂","guà"],["观","guān"],["管","guǎn"],["广","guǎng"],["喊","hǎn"],["忽","hū"],["虎","hǔ"],["划","huà"],["基","jī"],["及","jí"],["计","jì"],["技","jì"],["际","jì"],["济","jì"],["寄","jì"],["建","jiàn"],["江","jiāng"],["将","jiāng"],["金","jīn"],["京","jīng"],["究","jiū"],["举","jǔ"],["科","kē"],["克","kè"],["况","kuàng"],["困","kùn"],["拉","lā"],["利","lì"],["例","lì"],["俩","liǎ"],["连","lián"],["联","lián"],["量","liáng"],["另","lìng"],["流","liú"],["论","lùn"],["麻","má"],["美","měi"],["民","mín"],["内","nèi"],["农","nóng"],["弄","nòng"],["排","pái"],["牌","pái"],["篇","piān"],["品","pǐn"],["普","pǔ"],["强","qiáng"],["青","qīng"],["取","qǔ"],["确","què"],["任","rèn"],["扔","rēng"],["入","rù"],["社","shè"],["深","shēn"],["省","shěng"],["食","shí"],["使","shǐ"],["示","shì"],["式","shì"],["输","shū"],["熟","shú"],["术","shù"],["顺","shùn"],["随","suí"],["台","tái"],["态","tài"],["谈","tán"],["汤","tāng"],["堂","táng"],["讨","tǎo"],["套","tào"],["庭","tíng"],["停","tíng"],["通","tōng"],["痛","tòng"],["土","tǔ"],["推","tuī"],["味","wèi"],["温","wēn"],["无","wú"],["误","wù"],["线","xiàn"],["象","xiàng"],["性","xìng"],["兄","xiōng"],["许","xǔ"],["血","xuè"],["压","yā"],["亚","yà"],["研","yán"],["验","yàn"],["夜","yè"],["印","yìn"],["永","yǒng"],["由","yóu"],["油","yóu"],["与","yǔ"],["原","yuán"],["约","yuē"],["云","yún"],["增","zēng"],["章","zhāng"],["之","zhī"],["支","zhī"],["止","zhǐ"],["指","zhǐ"],["至","zhì"],["志","zhì"],["众","zhòng"],["专","zhuān"],["转","zhuǎn"],["装","zhuāng"],["资","zī"],["组","zǔ"],["座","zuò"]],"examples":[[["敢","Dám làm gì","我敢说出自己的想法。","wǒ gǎn shuō chū zì jǐ de xiǎng fǎ 。","Tôi dám nói ra suy nghĩ của mình。"],["不仅…还…","Không chỉ… mà còn","他不仅听我说，还帮我想办法。","tā bù jǐn tīng wǒ shuō ， hái bāng wǒ xiǎng bàn fǎ 。","Anh ấy không chỉ lắng nghe mà còn giúp tôi tìm cách."]],[["来得及","Còn kịp làm gì","现在出发还来得及。","xiàn zài chū fā huán lái de jí 。","Bây giờ xuất phát vẫn còn kịp."],["既然…就…","Đã… thì…","既然答应了，就要做到。","jì rán dā ying le ， jiù yào zuò dào 。","Đã hứa thì phải làm được."]],[["对于","Nêu đối tượng được bàn tới","对于这份工作，你有什么问题？","duì yú zhè fèn gōng zuò ， nǐ yǒu shén me wèn tí ？","Bạn có câu hỏi gì về công việc này?"],["按照","Theo căn cứ hoặc quy định","请按照要求填写表格。","qǐng àn zhào yāo qiú tián xiě biǎo gé 。","Vui lòng điền biểu mẫu theo yêu cầu."]],[["首先…其次…","Liệt kê theo thứ tự","首先要了解客户，其次要了解市场。","shǒu xiān yào liǎo jiě kè hù ， qí cì yào liǎo jiě shì chǎng 。","Trước hết cần hiểu khách hàng, tiếp theo là thị trường."],["为了…而…","Nêu mục đích của hành động","我为了提高收入而换了工作。","wǒ wèi le tí gāo shōu rù ér huàn le gōng zuò 。","Tôi đổi việc để tăng thu nhập."]],[["一+量词+比+一+量词","So sánh tăng dần","这几件衣服一件比一件贵。","zhè jǐ jiàn yī fu yí jiàn bǐ yí jiàn guì 。","Mấy bộ đồ này bộ sau đắt hơn bộ trước."],["X是X，就是…","Công nhận ưu điểm rồi nêu điều chưa ưng","好看是好看，就是有点小。","hǎo kàn shì hǎo kàn ， jiù shì yǒu diǎn xiǎo 。","Đẹp thì đẹp đấy, chỉ hơi nhỏ."]],[["不如","So sánh kém hơn","这家公司的服务不如以前了。","zhè jiā gōng sī de fú wù bù rú yǐ qián le 。","Dịch vụ của công ty này không bằng trước."],["跟…相比","So với…","跟空运相比，海运更便宜。","gēn kōng yùn xiāng bǐ ， hǎi yùn gèng pián yi 。","So với đường hàng không, đường biển rẻ hơn."]],[["往往","Diễn tả quy luật thường gặp","睡得太晚的人往往容易累。","shuì dé tài wǎn de rén wǎng wǎng róng yì lèi 。","Người ngủ quá muộn thường dễ mệt."],["至少","Nêu mức tối thiểu","我每天至少走半个小时。","wǒ měi tiān zhì shǎo zǒu bàn gè xiǎo shí 。","Mỗi ngày tôi đi bộ ít nhất nửa giờ."]],[["随着","Cùng với sự thay đổi","随着订单增加，我们需要更多人手。","suí zhe dìng dān zēng jiā ， wǒ men xū yào gèng duō rén shǒu 。","Khi đơn hàng tăng, chúng tôi cần thêm người."],["却","Nêu kết quả trái dự đoán","价格降了，销量却没变。","jià gé jiàng le ， xiāo liàng què méi biàn 。","Giá giảm nhưng lượng bán không đổi."]],[["即使…也…","Dù giả sử… vẫn…","即使遇到困难，我也不会放弃。","jí shǐ yù dào kùn nán ， wǒ yě bú huì fàng qì 。","Dù gặp khó khăn tôi cũng không bỏ cuộc."],["动词+不了","Không thể làm được","这么多箱子，我一个人搬不了。","zhè me duō xiāng zǐ ， wǒ yí gè rén bān bù liǎo 。","Nhiều thùng thế này một mình tôi không chuyển nổi."]],[["不是…而是…","Bác bỏ ý đầu và xác định lại","重要的不是速度，而是安全。","zhòng yào de bú shì sù dù ， ér shì ān quán 。","Điều quan trọng là an toàn chứ không phải tốc độ."],["难道…吗","Hỏi ngược để nhấn mạnh","难道时间不重要吗？","nán dào shí jiān bú zhòng yào ma ？","Lẽ nào thời gian không quan trọng?"]],[["把+宾语+动词+动量补语","Đưa tân ngữ lên trước và nêu số lần","请把合同再读一遍。","qǐng bǎ hé tong zài dú yí biàn 。","Vui lòng đọc lại hợp đồng một lượt."],["怎么也不…","Dù làm thế nào cũng không…","这个字我怎么也记不住。","zhè ge zì wǒ zěn me yě jì bú zhù 。","Chữ này tôi nhớ mãi không được."]],[["拿…来说","Đưa ví dụ minh họa","拿今天来说，我已经接了十个电话。","ná jīn tiān lái shuō ， wǒ yǐ jīng jiē le shí gè diàn huà 。","Lấy hôm nay làm ví dụ, tôi đã nhận mười cuộc gọi."],["竟然","Nêu việc bất ngờ","他竟然还记得我的名字。","tā jìng rán hái jì de wǒ de míng zì 。","Không ngờ anh ấy còn nhớ tên tôi."]],[["一方面…另一方面…","Nêu hai mặt của vấn đề","看电影一方面能放松，另一方面能练听力。","kàn diàn yǐng yì fāng miàn néng fàng sōng ， lìng yì fāng miàn néng liàn tīng lì 。","Xem phim vừa thư giãn vừa luyện nghe."],["尤其","Nhấn mạnh một trường hợp","我喜欢画画，尤其喜欢画山。","wǒ xǐ huan huà huà ， yóu qí xǐ huan huà shān 。","Tôi thích vẽ, đặc biệt là vẽ núi."]],[["由于…因此…","Nối nguyên nhân và kết quả","由于污染严重，因此工厂停产了。","yóu yú wū rǎn yán zhòng ， yīn cǐ gōng chǎng tíng chǎn le 。","Vì ô nhiễm nặng nên nhà máy đã ngừng sản xuất."],["连…都…","Nêu trường hợp nổi bật","连孩子都知道要节约用水。","lián hái zi dōu zhī dào yào jié yuē yòng shuǐ 。","Ngay cả trẻ con cũng biết phải tiết kiệm nước."]],[["不得不","Phủ định hai lần để nói buộc phải làm","我不得不自己做饭。","wǒ bù dé bú zì jǐ zuò fàn 。","Tôi đành phải tự nấu cơm."],["不管…都…","Bất kể điều kiện nào","不管多忙，我都自己洗衣服。","bù guǎn duō máng ， wǒ dōu zì jǐ xǐ yī fu 。","Dù bận thế nào tôi vẫn tự giặt quần áo."]],[["要是…就…","Nếu… thì…","要是明天有空，我就去银行。","yào shi míng tiān yǒu kōng ， wǒ jiù qù yín háng 。","Nếu mai có thời gian tôi sẽ đi ngân hàng."],["否则","Nếu không thì…","请提前订舱，否则可能没有位置。","qǐng tí qián dìng cāng ， fǒu zé kě néng méi yǒu wèi zhì 。","Hãy đặt chỗ sớm, nếu không có thể hết chỗ."]],[["恐怕","Dự đoán điều không mong muốn","风太大，船恐怕要晚点。","fēng tài dà ， chuán kǒng pà yào wǎn diǎn 。","Gió quá lớn, e là tàu sẽ trễ."],["尽管…但是…","Nhượng bộ một sự thật","尽管下着雨，但是比赛没有取消。","jǐn guǎn xià zhe yǔ ， dàn shì bǐ sài méi yǒu qǔ xiāo 。","Dù trời đang mưa, trận đấu vẫn không bị hủy."]],[["让+人+动词","Khiến ai làm gì","新系统让我们节省了很多时间。","xīn xì tǒng ràng wǒ men jié shěng le hěn duō shí jiān 。","Hệ thống mới giúp chúng tôi tiết kiệm nhiều thời gian."],["把+宾语+状语+动词","Nhấn mạnh cách xử lý đối tượng","请把文件重新发给我。","qǐng bǎ wén jiàn chóng xīn fā gěi wǒ 。","Vui lòng gửi lại tài liệu cho tôi."]],[["量词+顿","Đếm bữa ăn bằng 顿","回家后我吃了一顿热饭。","huí jiā hòu wǒ chī le yí dùn rè fàn 。","Về nhà tôi đã ăn một bữa cơm nóng."],["既…又…","Cùng có hai đặc điểm","这道菜既好吃又便宜。","zhè dào cài jì hǎo chī yòu pián yi 。","Món này vừa ngon vừa rẻ."]],[["左右","Đặt sau số lượng để nói xấp xỉ","从仓库到港口要四十分钟左右。","cóng cāng kù dào gǎng kǒu yào sì shí fēn zhōng zuǒ yòu 。","Từ kho tới cảng mất khoảng bốn mươi phút."],["不是…就是…","Một trong hai khả năng","他上班不是坐地铁，就是骑车。","tā shàng bān bú shì zuò dì tiě ， jiù shì qí chē 。","Anh ấy đi làm hoặc bằng tàu điện ngầm hoặc bằng xe đạp."]]],"reference":[["Phó từ","十分、更加、稍微、尤其、仅仅、至少、忽然、本来、往往、偶尔、互相、却、恐怕、究竟、难道、只好"],["Giới từ và liên từ","随着、由于、对于、作为、按照、与、此外、既然、甚至、不过、并且、要是、因此"],["Cấu trúc cố định","在……方面 · 拿……来说 · 再也不/没…… · 为了……而…… · 一A一B · 无A无B · 有A有B"],["Bổ ngữ, so sánh và câu đặc biệt","形容词 + 死了 · 动词 + 得/不 + 了 · A不如B · 跟……相比 · 把 + 宾语 + 动词 + 了 · 叫/让 + 宾语 + 动词"],["Câu ghép","既……又…… · 首先……其次…… · 不仅……还…… · 不是……就是…… · 尽管……但是…… · 无论……都…… · 即使……也……"]]};
+function syllabus17(body,line,wordCard){
+ const half=groupNo===1?1:0,base=1000+unit*50+half*25,bank=program.words.slice(base,base+25)
+ const ch=hs17.letters.slice(Math.floor(unit*441/20),Math.floor((unit+1)*441/20)),hand=hs17.pen.slice(Math.floor(unit*150/20),Math.floor((unit+1)*150/20))
+ const cards=arr=>arr.map(([z,p])=>'<button onclick="say(this.firstElementChild.id,\'zh-CN\')"><span lang=zh class=zh id="letter17'+z+(arr===ch?'r':'w')+'">'+z+'</span> '+p+'</button>').join(' ')
+ if(step===0){
+ const box=document.createElement('article')
+ box.innerHTML='<small>HSK 4 · 3.0 · Bài '+(unit+1)+'/20</small><h3>1.000 từ bổ sung · '+(base+1)+'–'+(base+25)+'/2.000</h3><p>Học theo số thứ tự trong đề cương. Đã tính 1.000 từ nền của HSK 1–3. Bộ 30 từ theo chủ đề nằm phía dưới.</p><nav>'+[0,1].map(j=>'<button class="'+(half===j?'selected':'')+'" onclick="groupNo='+j+';render()">Lượt '+(j+1)+' · '+(j*25+1)+'–'+(j*25+25)+'</button>').join('')+'</nav><nav id=sets17></nav><article id=deck17></article><details><summary>Kiểm tra 25 từ · Lượt '+(half+1)+'</summary><div id=quiz></div></details><details><summary>Nhận đọc '+ch.length+' chữ · Luyện viết '+hand.length+' chữ</summary><p>Bấm nghe rồi đọc lại từng chữ.</p><nav>'+cards(ch)+'</nav><p>Nghe và viết tay mỗi chữ ba lần, sau đó đặt một câu.</p><nav>'+cards(hand)+'</nav></details>'
+ body.prepend(box)
+ const buttons=box.querySelector('#sets17'),deck=box.querySelector('#deck17')
+ function paint(j){
+ buttons.innerHTML=''
+ for(let k=0;k<5;k++){
+ let b=document.createElement('button');b.textContent=(half*25+k*5+1)+'–'+(half*25+k*5+5);b.className=j===k?'selected':'';b.onclick=()=>paint(k);buttons.append(b)
+ }
+ deck.innerHTML=bank.slice(j*5,j*5+5).map((w,k)=>wordCard(w,base+j*5+k+1)).join('')
+ }
+ paint(0)
+ quiz(bank.map(([z,p,v],j)=>[v,[z],z+' · '+p+' · '+v,mix([...new Set([z,bank[(j+7)%25][0],bank[(j+11)%25][0],bank[(j+2)%25][0]])])]),'level4std'+base)
+ }
+ if(step===2){
+ const a=hs17.examples[unit]
+ const block=document.createElement('article')
+ block.innerHTML='<h3>HSK 4 · 3.0 · Cấu trúc bổ sung</h3>'+a.map(([tag,why,z,p,v],j)=>'<div class=mint><b>'+tag+' · '+why+'</b>'+line(z,p,v,90+j)+noteBtn(['Ngữ pháp Trung',tag,p,why,z+' — '+v],'＋ Lưu ngữ pháp')+'</div>').join('')+'<details><summary>Ôn nhanh · Chọn cấu trúc theo nghĩa</summary><div id=quiz></div></details><details><summary>Một số điểm trong đề cương ngữ pháp HSK 4 · 3.0</summary>'+hs17.reference.map(([name,t])=>'<h4>'+name+'</h4><p lang=zh style="line-height:2">'+t+'</p>').join('')+'</details>'
+ body.prepend(block)
+ quiz(a.map(([tag,why,z,p,v])=>[v,[tag],z+' · '+p+' · '+why,mix(a.map(x=>x[0]))]),'std4form'+unit)
+ }
+}
+
 function textbook(units,extended){let five=level===2,total=units.length;unit=(five?s.unit5:s.unit)||0;
  let names=['Từ vựng','Bài khóa','Ngữ pháp','Bài tập','FWD'],u=units[unit],final=unit===total
  let count=units.filter((_,j)=>finished(j)).length
- lab.insertAdjacentHTML('beforeend',`<h2>${five?'HSK 5 · 12 bài ứng dụng':'HSK 4 · Từ đời sống đến công việc'}</h2><small>${count}/${total} bài đã học · Chuyên đề độc lập với lịch 7 ngày. 30 từ · 6 lượt thoại · 3 điểm ngữ pháp · 3 từ FWD mỗi bài.</small><select id=syllabus aria-label="Bài HSK ${level+3}">${units.map((r,j)=>'<option value="'+j+'">'+(finished(j)?'✓ ':'')+(j+1)+'. '+r[0]+'</option>').join('')}<option value="${total}">${total+1}. Ôn tập cuối khóa</option></select><nav id=steps></nav><section id=unitBody style="background:white;color:inherit;border:0;box-shadow:none;padding:0;margin:0;overflow:visible"></section><nav id=nextStep></nav>${progressButton(unitKey(unit))}<small>${five?'Bài tự soạn theo nhóm chủ đề trong <a href="https://download.chinesetest.cn/newhsk-site/Syllabus/H_DG_1110.pdf#page=32">đề cương HSK</a>. Có từ ôn tập và mở rộng. Chọn Đề cương để học đủ 40 bài.':'Bài tự soạn theo cấu trúc <a href="https://tiengtrungbotui.com/khoa-hoc/hsk4" target="_blank" rel="noopener">Tiếng Trung Bỏ Túi</a>.'} Mục FWD có từ ngoài cấp độ.</small>`)
+ lab.insertAdjacentHTML('beforeend',`<h2>${five?'HSK 5 · 12 bài ứng dụng':'HSK 4 · 3.0'}</h2><small>${count}/${total} bài đã học · Chuyên đề độc lập với lịch 7 ngày. ${five?"30 từ":"50 từ đề cương + 30 từ chủ đề"} · 6 lượt thoại · ${five?3:5} điểm ngữ pháp · 3 từ FWD mỗi bài.</small><select id=syllabus aria-label="Bài HSK ${level+3}">${units.map((r,j)=>'<option value="'+j+'">'+(finished(j)?'✓ ':'')+(j+1)+'. '+r[0]+'</option>').join('')}<option value="${total}">${total+1}. Ôn tập cuối khóa</option></select><nav id=steps></nav><section id=unitBody style="background:white;color:inherit;border:0;box-shadow:none;padding:0;margin:0;overflow:visible"></section><nav id=nextStep></nav>${progressButton(unitKey(unit))}<small>${five?'Bài tự soạn theo nhóm chủ đề trong <a href="https://download.chinesetest.cn/newhsk-site/Syllabus/H_DG_1110.pdf#page=32">đề cương HSK</a>. Có từ ôn tập và mở rộng. Chọn Đề cương để học đủ 40 bài.':'Bài tự soạn theo cấu trúc <a href="https://tiengtrungbotui.com/khoa-hoc/hsk4" target="_blank" rel="noopener">Tiếng Trung Bỏ Túi</a>.'} Mục FWD có từ ngoài cấp độ.</small>`)
  el('syllabus').value=unit
  el('syllabus').onchange=()=>{s[level===2?'unit5':'unit']=unit=+el('syllabus').value;step=drill=groupNo=practiceGroup=0;save();render()}
  let body=el('unitBody')
@@ -530,6 +559,7 @@ function textbook(units,extended){let five=level===2,total=units.length;unit=(fi
  }
  }
  if(step===2)body.innerHTML=grammar.map(([form,t,[z,p,v]],j)=>'<div style="margin:12px 0" class="'+(j%2?'mint':'rose')+'"><h3>'+(j+1)+'. '+form+'</h3><p>'+t+'</p>'+line(z,p,v,j)+noteBtn(['Ngữ pháp Trung',form,p,t,z+' — '+v],'＋ Lưu ngữ pháp')+'</div>').join('')
+ if(!five&&(step===0||step===2))syllabus17(body,line,wordCard)
  if(step===3){
  newPractice(body,dialog,grammar);attachSets(body,deck(unit),dialog,unitKey(unit))
  if(drill===2){
@@ -901,16 +931,33 @@ async function receive(){
  }catch{notice('Liên kết không hợp lệ','Không xác minh được liên kết. Kiểm tra mạng và yêu cầu email mới nếu cần.')}
 }
 el('logout').onclick=async()=>{
- if(busy||!confirm('Đăng xuất khỏi cloud? Tiến độ vẫn còn trên máy này.'))return
+ if(busy||!confirm('Đăng xuất và xóa bản sao đề đã tải từ cloud? Tiến độ vẫn còn trên máy này.'))return
  let token=session.access_token
- localStorage.removeItem('relaySession');session=null
+ localStorage.removeItem('relaySession');session=null;await window.clear17?.().catch(()=>{})
  try{await fetch(base+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:apiKey,Authorization:'Bearer '+token},signal:AbortSignal.timeout(3500)})}catch{}
  location.reload()
 }
 function stable(data){return JSON.stringify(data,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v)}
+async function auth17(){
+ const stored=JSON.parse(localStorage.getItem('relaySession')||'null')
+ if(!stored||stored.user.id!==s.cloudOwner)throw {signedOut:true}
+ session=stored
+ if(stored.expires_at*1000>Date.now()+90000)return
+ let next
+ try{next=await call('/auth/v1/token?grant_type=refresh_token',{refresh_token:stored.refresh_token})}
+ catch(e){
+ const latest=JSON.parse(localStorage.getItem('relaySession')||'null')
+ if(latest&&latest.user.id===s.cloudOwner&&latest.refresh_token!==stored.refresh_token){session=latest;return}
+ if([400,401,403].includes(e.status))throw {signedOut:true}
+ throw e
+ }
+ if(next.user.id!==s.cloudOwner||!localStorage.relaySession)throw {signedOut:true}
+ login(next)
+}
+const locked17=fn=>navigator.locks?navigator.locks.request('relay-sync',fn):fn()
+
 async function exchange(){
- if(session.user.id!==s.cloudOwner)throw {status:401}
- if(session.expires_at*1000<Date.now()+60000)login(await call('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token}))
+ await auth17()
  const url='/rest/v1/relay_progress'
  for(let attempt=0;attempt<5;attempt++){
  let [row]=await call(url+'?select=version,progress',undefined,'GET',true)
@@ -929,14 +976,10 @@ async function pushSync(){
  if(busy){again=true;return}
  busy=true
  try{
- do{again=false;notice('Đang đồng bộ…','Chờ xác nhận trước khi đóng trang.');await (navigator.locks?navigator.locks.request('relay-sync',async()=>{
- let saved=JSON.parse(localStorage.getItem('relaySession')||'null')
- if(!saved||saved.user.id!==session.user.id)throw {status:401}
- session=saved;await exchange()
- }):exchange())}while(again)
+ do{again=false;notice('Đang đồng bộ…','Chờ xác nhận trước khi đóng trang.');await locked17(exchange)}while(again)
  notice('Đã đồng bộ','Lần gần nhất lúc '+new Date().toLocaleTimeString('vi-VN'))
  }catch(e){
- if([400,401,403].includes(e.status)){localStorage.removeItem('relaySession');session=null;panel();notice('Cần đăng nhập lại','Tiến độ vẫn lưu trên máy.')}
+ if(e.signedOut){localStorage.removeItem('relaySession');session=null;panel();notice('Cần đăng nhập lại','Tiến độ vẫn lưu trên máy.')}
  else notice('Chưa đồng bộ','Đang giữ tiến độ trên máy. Relay sẽ thử lại khi có mạng.')
  }finally{busy=false}
 }
@@ -1483,39 +1526,53 @@ const ready=(async()=>{
  }catch{}
 })()
 let cloudSet=null
+async function cache17(prefix,type,owner){
+ if(!db||!owner||owner!==s.cloudOwner||localStorage.noCache17)return
+ try{
+ const blob=await request(db.transaction('books').objectStore('books').get('cache17:'+owner+':'+prefix+type))
+ if(blob)return await unpack(blob)
+ }catch{}
+}
+async function forget17(){
+ if(!db)return
+ const keys=await request(db.transaction('books').objectStore('books').getAllKeys())
+ await Promise.all(keys.filter(k=>String(k).startsWith('cache17:')).map(k=>request(db.transaction('books','readwrite').objectStore('books').delete(k))))
+}
+window.clear17=forget17
 async function open15(n,t,k){
  if(books[n]&&!books[n].remote)return study(n,t,k)
- if(!session||session.user.id!==s.cloudOwner){
+ const id=++epoch,owner=s.cloudOwner,prefix='cam'+n+'t'+t,message=el('info15')
+ const ask=()=>{
  try{localStorage.pendingCam16=JSON.stringify([n,t,k,Date.now()])}catch{}
- window.openRelayCloud()
- el('message').textContent='Đăng nhập để mở Cam '+n+' · Test '+t+' · '+skills[k]+'. Hãy xác nhận email trong cùng trình duyệt để quay lại đề này.'
- return
+ message.textContent='Đề này chưa lưu trên máy. Đăng nhập một lần trong trình duyệt này để tải đề riêng. '
+ const b=document.createElement('button');b.textContent='Đăng nhập cloud';b.onclick=()=>{window.openRelayCloud();el('message').textContent='Mở email xác nhận trong cùng trình duyệt để quay lại Cam '+n+' · Test '+t+' · '+skills[k]+'.'};message.append(b)
  }
- const id=++epoch,owner=session.user.id
- const message=el('info15')
- message.textContent='Đang tải Cam '+n+' · Test '+t+'…'
+ message.textContent='Đang mở Cam '+n+' · Test '+t+'…'
  try{
- if(session.expires_at*1000<Date.now()+60000)await pushSync()
- if(!session||session.user.id!==owner)throw Error()
- const prefix='cam'+n+'t'+t
  const file=async type=>{
- const path=prefix+type+'.bin'
- const r=await fetch(base+'/storage/v1/object/authenticated/relay-cambridge/'+path,{headers:{apikey:apiKey,Authorization:'Bearer '+session.access_token},signal:AbortSignal.timeout(180000)})
+ let cached=await cache17(prefix,type,owner)
+ if(cached?.n===n)return cached
+ if(!owner||!localStorage.relaySession)throw {signedOut:true}
+ await locked17(auth17)
+ if(session?.user.id!==owner)throw {signedOut:true}
+ message.textContent=type==='audio'?'Đang tải âm thanh…':'Đang tải đề…'
+ const r=await fetch(base+'/storage/v1/object/authenticated/relay-cambridge/'+prefix+type+'.bin',{headers:{apikey:apiKey,Authorization:'Bearer '+session.access_token},signal:AbortSignal.timeout(180000)})
  if(!r.ok)throw Error()
- const obj=await unpack(await r.blob())
- if(obj.n!==n)throw Error()
+ const blob=await r.blob(),obj=await unpack(blob)
+ if(obj.n!==n||!localStorage.relaySession||session?.user.id!==owner)throw Error()
+ if(db&&!localStorage.noCache17)try{await request(db.transaction('books','readwrite').objectStore('books').put(blob,'cache17:'+owner+':'+prefix+type))}catch{el('warn').textContent='Chưa lưu được đề trên máy. Kiểm tra dung lượng trình duyệt.'}
  return obj
  }
  let pack=cloudSet?.id===prefix&&cloudSet.owner===owner?cloudSet:{id:prefix,owner}
  if(!pack.pages)pack.pages=await file('pages')
  if(id!==epoch)return
- if(k==='L'&&!pack.audio){message.textContent='Đã có đề. Đang tải âm thanh…';pack.audio=await file('audio')}
- if(id!==epoch||session?.user.id!==owner)return
+ if(k==='L'&&!pack.audio)pack.audio=await file('audio')
+ if(id!==epoch||owner!==s.cloudOwner)return
  if(cloudSet&&books[cloudSet.pages.n]?.remote)delete books[cloudSet.pages.n]
  cloudSet=pack
  books[n]={...pack.pages,remote:true,audio:pack.audio}
  study(n,t,k)
- }catch{if(id===epoch)message.textContent='Chưa tải được đề. Kiểm tra mạng và tài khoản Đồng bộ cloud, hoặc mở Cài đặt để dùng gói trên máy.'}
+ }catch(e){if(id!==epoch)return;if(e.signedOut){session=null;panel();ask()}else message.textContent='Chưa tải được đề. Kiểm tra mạng và bấm lại kỹ năng để thử lại.'}
 }
 
 let test16=1
@@ -1540,6 +1597,12 @@ function settings16(){
 
  if(local[17])el('info15').textContent='Đã có đủ 5 cuốn trên máy.'
  else el('info15').textContent='Gói đã lưu trên máy · '+([17,18,19,20,21].filter(n=>books[n]&&!books[n].remote).join(', ')||'Chưa có')
+ cam15.insertAdjacentHTML('beforeend','<label><input type=checkbox id=keep17 style="width:auto"> Lưu đề đã tải từ cloud trên thiết bị này</label><p>Đề đã lưu mở được khi hết phiên. Trên máy dùng chung, hãy tắt để xóa bản sao tải từ cloud. Gói nhập thủ công vẫn được giữ.</p>')
+ const keep=el('keep17');keep.checked=!localStorage.noCache17
+ keep.onchange=async()=>{if(keep.checked)return localStorage.removeItem('noCache17')
+ localStorage.noCache17='1';epoch++;cloudSet=null
+ for(const n in books)if(books[n].remote)delete books[n]
+ try{await forget17()}catch{el('info15').textContent='Chưa xóa được bản sao, hãy thử lại.'}}
  const back=document.createElement('button');back.textContent='Mở kho Cambridge →';back.onclick=()=>home.click();cam15.append(back)
 }
 const settings=document.createElement('button')
